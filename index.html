@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10151d">
-  <title>NC Viewer Online — Simulasi G-code CNC | RullLabs</title>
-  <meta name="description" content="NC Viewer online untuk simulasi G-code CNC, membuka beberapa file NC, melihat sequence pemotongan, serta membedakan jalur marking dan burning di browser.">
+  <title>NC Viewer Online — CNC G-code Simulation | RullLabs</title>
+  <meta name="description" content="Free online NC Viewer for CNC G-code simulation. Open multiple NC files, inspect cutting sequences, and distinguish marking and burning paths in your browser.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ncviewer.rulllabs.my.id/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="RullLabs NC Viewer">
-  <meta property="og:title" content="NC Viewer Online — Simulasi G-code CNC">
-  <meta property="og:description" content="Pratinjau toolpath CNC, multi-file NC, sequence pemotongan, marking dan burning. File diproses lokal di browser.">
+  <meta property="og:title" content="NC Viewer Online — CNC G-code Simulation">
+  <meta property="og:description" content="Preview CNC toolpaths, open multiple NC files, and inspect marking and burning sequences. Files are processed locally in your browser.">
   <meta property="og:url" content="https://ncviewer.rulllabs.my.id/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="NC Viewer Online — Simulasi G-code CNC">
-  <meta name="twitter:description" content="Lihat simulasi jalur CNC, bandingkan beberapa file NC, dan periksa sequence marking serta burning langsung di browser.">
+  <meta name="twitter:title" content="NC Viewer Online — CNC G-code Simulation">
+  <meta name="twitter:description" content="Simulate CNC toolpaths, compare multiple NC files, and inspect marking and burning sequences directly in your browser.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,20 +24,20 @@
     "@id": "https://ncviewer.rulllabs.my.id/#application",
     "name": "RullLabs NC Viewer",
     "url": "https://ncviewer.rulllabs.my.id/",
-    "description": "NC Viewer online untuk pratinjau toolpath G-code CNC, multi-file, sequence pemotongan, marking dan burning.",
+    "description": "An online NC Viewer for CNC G-code toolpath previews, multiple files, cutting sequences, marking, and burning.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript and Canvas support.",
-    "inLanguage": "id",
+    "inLanguage": "en",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/license/mit/",
     "featureList": [
-      "Pratinjau toolpath XY dan isometrik",
-      "Membuka beberapa file G-code CNC",
-      "Sequence pemotongan bernomor",
-      "Warna jalur marking dan burning",
-      "Simulasi dengan kontrol playback",
-      "Pemrosesan file lokal di browser"
+      "XY and isometric toolpath previews",
+      "Multiple CNC G-code files",
+      "Numbered cutting sequences",
+      "Color-coded marking and burning paths",
+      "Simulation playback controls",
+      "Local file processing in the browser"
     ]
   }
   </script>
@@ -288,64 +288,64 @@ button:active:not(:disabled) { transform: translateY(1px); }
 <body>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-icon">⌘</span><span>RullLabs <b>NC Viewer</b><small>G-CODE VISUALIZER / V1.0</small></span></a>
-    <div class="header-actions"><span class="local"><i></i> Diproses lokal di browser</span><button id="theme-toggle" type="button" aria-label="Ganti tema">☀ Light mode</button><button id="demo">Muat contoh</button><button class="primary" id="upload">＋ Tambah file</button></div>
+    <div class="header-actions"><span class="local"><i></i> Processed locally in your browser</span><button id="theme-toggle" type="button" aria-label="Switch theme">☀ Light mode</button><button id="demo">Load examples</button><button class="primary" id="upload">＋ Add files</button></div>
   </header>
   <main class="workspace">
     <aside class="sidebar panel">
-      <div class="section-heading"><h2>Workspace</h2><span id="count" class="badge">0 file</span></div>
-      <button class="dropzone" id="dropzone"><span class="upload-icon">↥</span><strong>Masukkan file CNC</strong><span>Klik atau tarik beberapa file ke sini</span><small>.nc · .tap · .gcode · .cnc · .txt · .eia</small></button>
+      <div class="section-heading"><h2>Workspace</h2><span id="count" class="badge">0 files</span></div>
+      <button class="dropzone" id="dropzone"><span class="upload-icon">↥</span><strong>Open CNC files</strong><span>Click or drop multiple files here</span><small>.nc · .tap · .gcode · .cnc · .txt · .eia</small></button>
       <input type="file" id="file-input" multiple accept=".nc,.tap,.gcode,.cnc,.txt,.eia" hidden>
-      <div class="list-heading">FILE PROGRAM <span>✓ tampilkan</span></div>
-      <div id="files" class="files"><p class="empty-list">Belum ada file.<br>Tambahkan program atau muat contoh.</p></div>
+      <div class="list-heading">PROGRAM FILES <span>✓ visible</span></div>
+      <div id="files" class="files"><p class="empty-list">No files yet.<br>Add a program or load examples.</p></div>
       <div class="sidebar-bottom">
-        <h3>Ringkasan file aktif</h3>
-        <dl class="stats"><div><dt>Jumlah baris</dt><dd id="stat-lines">—</dd></div><div><dt>Panjang jalur</dt><dd id="stat-length">—</dd></div><div><dt>Dimensi X / Y / Z</dt><dd id="stat-size">—</dd></div><div><dt>Estimasi gerak*</dt><dd id="stat-time">—</dd></div></dl>
-        <p class="muted tiny">*Berdasarkan feed, tanpa akselerasi, dwell, atau pergantian tool. Rapid diasumsikan 3.000 mm/menit.</p>
-        <div class="privacy">◈ File tidak diunggah ke server.</div>
+        <h3>Active file summary</h3>
+        <dl class="stats"><div><dt>Line count</dt><dd id="stat-lines">—</dd></div><div><dt>Path length</dt><dd id="stat-length">—</dd></div><div><dt>X / Y / Z dimensions</dt><dd id="stat-size">—</dd></div><div><dt>Estimated motion time*</dt><dd id="stat-time">—</dd></div></dl>
+        <p class="muted tiny">*Based on feed, excluding acceleration, dwell, and tool changes. Rapid is assumed to be 3,000 mm/min.</p>
+        <div class="privacy">◈ Your files are not uploaded to a server.</div>
       </div>
     </aside>
     <section class="viewer panel">
-      <div class="viewer-toolbar"><div><span class="eyebrow">SIMULASI G-CODE CNC</span><h1>NC Viewer <span id="view-label">/ XY</span></h1></div><div class="view-actions"><div class="segmented"><button class="selected" data-view="xy">XY</button><button data-view="iso">3D Iso</button></div><button id="zoom-out" aria-label="Perkecil">−</button><button id="zoom-in" aria-label="Perbesar">＋</button><button id="fit">⊡ Fit</button></div></div>
+      <div class="viewer-toolbar"><div><span class="eyebrow">CNC G-CODE SIMULATION</span><h1>NC Viewer <span id="view-label">/ XY</span></h1></div><div class="view-actions"><div class="segmented"><button class="selected" data-view="xy">XY</button><button data-view="iso">3D Iso</button></div><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">＋</button><button id="fit">⊡ Fit</button></div></div>
       <div class="canvas-wrap" id="canvas-wrap">
-        <canvas id="canvas" aria-label="Pratinjau jalur CNC, seret untuk pan dan scroll untuk zoom"></canvas>
-        <div class="canvas-tags"><span><i class="green-dot"></i> <span id="scene-label">Workspace kosong</span></span><span>mm</span></div>
-        <div class="empty-canvas" id="empty"><span>⌁</span><h2>Program Anda, dalam perspektif.</h2><p>Masukkan G-code untuk melihat jalur CNC.<br>Bandingkan beberapa file dalam satu workspace.</p><button id="empty-demo">Coba program contoh →</button></div>
+        <canvas id="canvas" aria-label="CNC toolpath preview. Drag to pan and scroll to zoom."></canvas>
+        <div class="canvas-tags"><span><i class="green-dot"></i> <span id="scene-label">Empty workspace</span></span><span>mm</span></div>
+        <div class="empty-canvas" id="empty"><span>⌁</span><h2>Your programs, in perspective.</h2><p>Open G-code to preview CNC toolpaths.<br>Compare multiple files in one workspace.</p><button id="empty-demo">Try example programs →</button></div>
         <div class="axis-label">Y ↑ <span>↗ Z</span><br>└── X →</div>
-        <div class="canvas-hint">Seret untuk geser · Scroll untuk zoom · Klik Fit untuk reset</div>
+        <div class="canvas-hint">Drag to pan · Scroll to zoom · Click Fit to reset</div>
       </div>
-      <div class="legend"><span><i class="mark-line"></i> Mark (M)</span><span><i class="burn-line"></i> Burn (B)</span><span><i class="cut-line"></i> Feed tanpa status (warna file)</span><span><i class="rapid-line"></i> Rapid G0</span><span><i class="tool-dot"></i> Posisi tool</span><label><input type="checkbox" id="rapid" checked> Rapid</label><label><input type="checkbox" id="show-sequences" checked> No. sequence</label></div>
-      <div class="process-readout"><span>PROSES <strong id="dro-process">—</strong></span><span>SEQUENCE <strong id="dro-sequence">—</strong></span><span id="sequence-summary">0 mark · 0 burn</span></div>
-      <div class="dro"><div><span>X</span><strong id="dro-x">0.000</strong></div><div><span>Y</span><strong id="dro-y">0.000</strong></div><div><span>Z</span><strong id="dro-z">0.000</strong></div><div><span>GERAK</span><strong id="dro-mode">—</strong></div><div><span>BARIS</span><strong id="dro-line">—</strong></div></div>
-      <div class="playback"><button id="reset" aria-label="Reset simulasi">↺</button><button class="primary play" id="play" disabled>▶ Mulai</button><input type="range" id="progress" min="0" max="1000" value="0" aria-label="Posisi simulasi" disabled><span id="percent">0%</span><select id="speed" aria-label="Kecepatan simulasi"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="50">50×</option></select></div>
-      <div class="sequence-controls"><button id="previous-sequence" aria-label="Sequence sebelumnya" disabled>←</button><select id="sequence-select" aria-label="Pilih sequence" disabled><option value="">Belum ada sequence</option></select><button id="next-sequence" aria-label="Sequence berikutnya" disabled>→</button></div>
-      <div class="simulation-note">Nomor dan navigasi sequence mengikuti file aktif, sesuai urutan program (bukan optimasi potong). Label sequence hanya berupa angka.</div>
-      <details class="process-settings"><summary>Pengaturan kode M · Mark / Burn</summary><form id="process-form">
+      <div class="legend"><span><i class="mark-line"></i> Mark (M)</span><span><i class="burn-line"></i> Burn (B)</span><span><i class="cut-line"></i> Unclassified feed (file color)</span><span><i class="rapid-line"></i> Rapid G0</span><span><i class="tool-dot"></i> Tool position</span><label><input type="checkbox" id="rapid" checked> Rapid</label><label><input type="checkbox" id="show-sequences" checked> Sequence numbers</label></div>
+      <div class="process-readout"><span>PROCESS <strong id="dro-process">—</strong></span><span>SEQUENCE <strong id="dro-sequence">—</strong></span><span id="sequence-summary">0 mark · 0 burn</span></div>
+      <div class="dro"><div><span>X</span><strong id="dro-x">0.000</strong></div><div><span>Y</span><strong id="dro-y">0.000</strong></div><div><span>Z</span><strong id="dro-z">0.000</strong></div><div><span>MOTION</span><strong id="dro-mode">—</strong></div><div><span>LINE</span><strong id="dro-line">—</strong></div></div>
+      <div class="playback"><button id="reset" aria-label="Reset simulation">↺</button><button class="primary play" id="play" disabled>▶ Play</button><input type="range" id="progress" min="0" max="1000" value="0" aria-label="Simulation position" disabled><span id="percent">0%</span><select id="speed" aria-label="Simulation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="50">50×</option></select></div>
+      <div class="sequence-controls"><button id="previous-sequence" aria-label="Previous sequence" disabled>←</button><select id="sequence-select" aria-label="Select sequence" disabled><option value="">No sequences yet</option></select><button id="next-sequence" aria-label="Next sequence" disabled>→</button></div>
+      <div class="simulation-note">Sequence numbers and navigation follow the active file in program order, not an optimized cutting order. Labels contain numbers only.</div>
+      <details class="process-settings"><summary>M-code settings · Mark / Burn</summary><form id="process-form">
         <div class="process-fields"><label>Mark ON<input id="mark-on" value="M09" required pattern="[mM]?[0-9]{1,3}"></label><label>Mark OFF<input id="mark-off" value="M10" required pattern="[mM]?[0-9]{1,3}"></label><label>Burn ON<input id="burn-on" value="M07" required pattern="[mM]?[0-9]{1,3}"></label><label>Burn OFF<input id="burn-off" value="M08" required pattern="[mM]?[0-9]{1,3}"></label></div>
-        <p>Kode berbeda antar controller. Sesuaikan sebelum membaca hasil. Berlaku untuk semua file; tidak mengubah isi G-code.</p>
-        <button type="submit">Terapkan &amp; proses ulang</button><span id="process-feedback" role="status"></span>
+        <p>Codes vary between controllers. Verify these settings before interpreting the results. Applies to all files without changing the G-code.</p>
+        <button type="submit">Apply &amp; reprocess</button><span id="process-feedback" role="status"></span>
       </form></details>
     </section>
     <aside class="code-panel panel">
-      <div class="section-heading"><h2>Program G-code</h2><span class="badge">NC</span></div>
-      <div class="code-title" id="code-title">Tidak ada file aktif</div>
-      <div class="code-help">Klik baris gerak untuk melompat ke posisi tool.</div>
-      <div id="code" class="code"><p class="empty-list">Kode program akan tampil di sini.</p></div>
-      <details class="warnings"><summary id="warning-title">Catatan parser</summary><div id="warnings">Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.</div></details>
+      <div class="section-heading"><h2>G-code program</h2><span class="badge">NC</span></div>
+      <div class="code-title" id="code-title">No active file</div>
+      <div class="code-help">Click a motion line to jump to its tool position.</div>
+      <div id="code" class="code"><p class="empty-list">Program code will appear here.</p></div>
+      <details class="warnings"><summary id="warning-title">Parser notes</summary><div id="warnings">Supports G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, and G94 feed. Arcs are displayed in the XY plane.</div></details>
     </aside>
   </main>
   <section class="about-viewer panel" aria-labelledby="about-heading">
-    <h2 id="about-heading">NC Viewer online untuk simulasi G-code CNC</h2>
-    <p>RullLabs NC Viewer membantu melihat jalur gerak tool CNC dari file .nc, .tap, .gcode, .cnc, .txt, dan .eia. Tampilkan beberapa program sekaligus dalam tampilan XY atau isometrik, periksa nomor sequence pemotongan, lalu jalankan simulasi dengan kecepatan yang dapat diatur. File diproses lokal di browser, tanpa diunggah ke server.</p>
-    <h3>Cara membuka dan melihat file NC</h3>
+    <h2 id="about-heading">Online NC Viewer for CNC G-code simulation</h2>
+    <p>RullLabs NC Viewer previews CNC toolpaths from .nc, .tap, .gcode, .cnc, .txt, and .eia files. Display multiple programs in XY or isometric views, inspect numbered cutting sequences, and run simulations at adjustable speeds. Files are processed locally in your browser without being uploaded to a server.</p>
+    <h3>How to open and preview NC files</h3>
     <ol>
-      <li>Pilih <strong>Tambah file</strong> atau tarik beberapa file G-code ke workspace.</li>
-      <li>Pilih file aktif dan sesuaikan kode M untuk membedakan jalur marking dan burning sesuai controller mesin.</li>
-      <li>Tekan <strong>Mulai</strong> untuk simulasi, atau pilih nomor sequence untuk melompat ke awal jalur.</li>
+      <li>Choose <strong>Add files</strong> or drop multiple G-code files into the workspace.</li>
+      <li>Select the active file and configure the M-codes to distinguish marking and burning paths for your machine controller.</li>
+      <li>Press <strong>Play</strong> to run the simulation, or select a sequence number to jump to the start of its path.</li>
     </ol>
-    <p>Viewer mendukung gerakan G0/G1, busur XY G2/G3, koordinat absolut/incremental G90/G91, serta unit mm/inch G21/G20. Ini adalah pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. Selalu verifikasi program pada simulator atau controller yang sesuai sebelum menjalankan mesin CNC.</p>
-    <noscript><p>Aktifkan JavaScript di browser untuk membuka file dan menjalankan simulasi CNC. Informasi penggunaan di atas tetap dapat dibaca tanpa JavaScript.</p></noscript>
+    <p>The viewer supports G0/G1 motion, G2/G3 XY arcs, G90/G91 absolute and incremental coordinates, and G21/G20 millimeter and inch units. This is a toolpath preview, not a material-removal simulation or collision check. Always verify programs with an appropriate simulator or controller before operating a CNC machine.</p>
+    <noscript><p>Enable JavaScript in your browser to open files and run CNC simulations. The instructions above remain available without JavaScript.</p></noscript>
   </section>
-  <footer><span><i class="green-dot"></i> <span id="status" role="status">Siap menerima file</span></span><span>Pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. <a href="#license">MIT License</a></span></footer>
+  <footer><span><i class="green-dot"></i> <span id="status" role="status">Ready to open files</span></span><span>Toolpath preview only. No material-removal simulation or collision detection. <a href="#license">MIT License</a></span></footer>
   <details id="license" style="margin:0 24px 24px;color:var(--muted);font-size:11px">
     <summary style="cursor:pointer">MIT License · © 2026 RullLabs</summary>
     <pre style="white-space:pre-wrap;font:inherit">MIT License
@@ -384,7 +384,7 @@ SOFTWARE.
     const codes = { ...DEFAULT_PROCESS_CODES, ...options };
     const codeValues = Object.keys(DEFAULT_PROCESS_CODES).map(key => codes[key]);
     if (codeValues.some(n => !Number.isInteger(n) || n < 0 || n > 999 || [2, 30, 98, 99].includes(n)) || new Set(codeValues).size !== 4) {
-      throw new Error('Gunakan empat kode M berbeda (0–999), selain M2, M30, M98, dan M99.');
+      throw new Error('Use four different M-codes (0–999), excluding M2, M30, M98, and M99.');
     }
     const lines = String(text).split(/\r?\n/);
     const segments = [], sequences = [], warnings = new Set();
@@ -397,7 +397,7 @@ SOFTWARE.
       if (mode === 0) sequence = null;
       const len = distance(a, b);
       if (len < 1e-10) return;
-      if (segments.length >= 250000) throw new Error('Terlalu banyak segmen (maksimum 250.000 per file).');
+      if (segments.length >= 250000) throw new Error('Too many segments (maximum 250,000 per file).');
       const seconds = len / (mode === 0 ? 3000 : feed) * 60;
       const kind = mode === 0 ? 'rapid' : process;
       if (kind === 'rapid' || kind === 'idle') sequence = null;
@@ -416,21 +416,21 @@ SOFTWARE.
     for (let line = 0; line < lines.length; line++) {
       const clean = lines[line].replace(/\([^)]*\)/g, '').replace(/;.*/, '').toUpperCase().trim();
       if (!clean || clean === '%' || /^O\d+$/.test(clean)) continue;
-      if (/[#\[\]]/.test(clean)) { warnings.add(`Baris ${line + 1}: makro/ekspresi tidak didukung; parsing dihentikan.`); break; }
+      if (/[#\[\]]/.test(clean)) { warnings.add(`Line ${line + 1}: macros/expressions are not supported; parsing stopped.`); break; }
       const tokens = [...clean.matchAll(/([A-Z])\s*([+-]?(?:\d+\.?\d*|\.\d+))/g)];
       const words = {};
       const gs = [], ms = [];
       for (const [, key, value] of tokens) {
         const n = Number(value);
-        if (!Number.isFinite(n) || Math.abs(n) > 1e9) throw new Error(`Angka di luar batas pada baris ${line + 1}.`);
+        if (!Number.isFinite(n) || Math.abs(n) > 1e9) throw new Error(`Number out of range on line ${line + 1}.`);
         if (key === 'G') gs.push(n); else if (key === 'M') ms.push(n); else words[key] = n;
       }
       const unknown = gs.filter(g => !supported.has(g));
       if (unknown.length) {
-        warnings.add(`Baris ${line + 1}: ${unknown.map(g => 'G' + g).join(', ')} tidak didukung; parsing dihentikan agar koordinat tidak menyesatkan.`);
+        warnings.add(`Line ${line + 1}: ${unknown.map(g => 'G' + g).join(', ')} is not supported; parsing stopped to avoid misleading coordinates.`);
         break;
       }
-      if (ms.some(m => [98, 99].includes(m))) { warnings.add(`Baris ${line + 1}: subprogram tidak didukung; parsing dihentikan.`); break; }
+      if (ms.some(m => [98, 99].includes(m))) { warnings.add(`Line ${line + 1}: subprograms are not supported; parsing stopped.`); break; }
       // Process commands apply before motion on the same block.
       // Repeated ON commands explicitly begin a new sequence on the next move.
       for (const m of ms) {
@@ -453,7 +453,7 @@ SOFTWARE.
         if (g === 94) feedMode = g;
       }
       if (words.F !== undefined) {
-        if (words.F <= 0) { warnings.add(`Baris ${line + 1}: feed harus positif; parsing dihentikan.`); break; }
+        if (words.F <= 0) { warnings.add(`Line ${line + 1}: feed must be positive; parsing stopped.`); break; }
         feed = words.F * unit;
       }
       if (gs.includes(80)) {
@@ -467,7 +467,7 @@ SOFTWARE.
         const end = ['X', 'Y', 'Z'].map((k, i) => words[k] === undefined ? pos[i] : words[k] * unit + (absolute ? 0 : pos[i]));
         if (motion <= 1) add(pos, end, line, motion);
         else {
-          if (plane !== 17) { warnings.add(`Baris ${line + 1}: busur G${plane} belum didukung; parsing dihentikan.`); break; }
+          if (plane !== 17) { warnings.add(`Line ${line + 1}: G${plane} arcs are not supported; parsing stopped.`); break; }
           let center;
           const cw = motion === 2;
           function sweepFor(c) {
@@ -479,7 +479,7 @@ SOFTWARE.
           }
           if (words.R !== undefined) {
             const r = Math.abs(words.R * unit), dx = end[0] - pos[0], dy = end[1] - pos[1], chord = Math.hypot(dx, dy);
-            if (chord < 1e-9 || chord > 2 * r + 1e-7) { warnings.add(`Baris ${line + 1}: radius busur tidak valid; parsing dihentikan.`); break; }
+            if (chord < 1e-9 || chord > 2 * r + 1e-7) { warnings.add(`Line ${line + 1}: invalid arc radius; parsing stopped.`); break; }
             const h = Math.sqrt(Math.max(0, r * r - chord * chord / 4));
             const mid = [(pos[0] + end[0]) / 2, (pos[1] + end[1]) / 2];
             const candidates = [1, -1].map(sign => [mid[0] - sign * dy / chord * h, mid[1] + sign * dx / chord * h]);
@@ -490,10 +490,10 @@ SOFTWARE.
               return v === undefined ? pos[i] : v * unit + (arcAbsolute ? 0 : pos[i]);
             });
           }
-          if (!center) { warnings.add(`Baris ${line + 1}: pusat busur tidak ditemukan; parsing dihentikan.`); break; }
+          if (!center) { warnings.add(`Line ${line + 1}: arc center not found; parsing stopped.`); break; }
           const r = Math.hypot(pos[0] - center[0], pos[1] - center[1]);
           const endR = Math.hypot(end[0] - center[0], end[1] - center[1]);
-          if (r < 1e-9 || Math.abs(r - endR) > Math.max(.05, r * .001)) { warnings.add(`Baris ${line + 1}: radius awal/akhir busur tidak cocok; parsing dihentikan.`); break; }
+          if (r < 1e-9 || Math.abs(r - endR) > Math.max(.05, r * .001)) { warnings.add(`Line ${line + 1}: arc start/end radii do not match; parsing stopped.`); break; }
           const { start, sweep } = sweepFor(center);
           const steps = Math.min(4096, Math.max(8, Math.ceil(Math.abs(sweep) / (Math.PI / 90)), Math.ceil(r * Math.abs(sweep) / 2)));
           let prev = pos;
@@ -507,9 +507,9 @@ SOFTWARE.
       }
       if (ms.some(m => m === 2 || m === 30)) break;
     }
-    if (!segments.length) warnings.add('Tidak ditemukan gerakan yang dapat ditampilkan.');
-    if (segments.some(s => s.kind === 'idle')) warnings.add('Ada gerakan feed tanpa status mark/burn. Periksa pengaturan kode M; gerakan ini tidak diberi nomor sequence.');
-    warnings.add(`Klasifikasi memakai marking M${codes.markOn}/M${codes.markOff} dan burning M${codes.burnOn}/M${codes.burnOff}; pastikan sesuai controller. Kompensasi tool, offset mesin, dan pengikisan material tidak disimulasikan.`);
+    if (!segments.length) warnings.add('No displayable motion found.');
+    if (segments.some(s => s.kind === 'idle')) warnings.add('Some feed moves have no mark/burn status. Check the M-code settings; these moves have no sequence number.');
+    warnings.add(`Classification uses marking M${codes.markOn}/M${codes.markOff} and burning M${codes.burnOn}/M${codes.burnOff}; verify these codes against your controller. Tool compensation, machine offsets, and material removal are not simulated.`);
     return { lines, segments, sequences, bounds, length, duration, warnings: [...warnings], feedMode };
   }
   root.NCParser = { parseGCode, DEFAULT_PROCESS_CODES };
@@ -529,14 +529,14 @@ SOFTWARE.
   let canvasColors = {};
   const fileColor = file => document.documentElement.dataset.theme === 'light'
     ? lightColors[colors.indexOf(file.color)] : file.color;
-  const processNames = { mark: 'MARK', burn: 'BURN', rapid: 'RAPID', idle: 'TANPA STATUS' };
+  const processNames = { mark: 'MARK', burn: 'BURN', rapid: 'RAPID', idle: 'UNCLASSIFIED' };
   let processCodes = { ...NCParser.DEFAULT_PROCESS_CODES };
   const files = [];
   let nextId = 1, activeId = null, view = 'xy', playing = false, elapsed = 0, lastTime = 0;
   let width = 1, height = 1, scale = 1, offset = [0, 0], drag = null, highlighted = null;
   let segmentsEndByLine = new Map(), currentSegment = null, animationId = null;
   const active = () => files.find(f => f.id === activeId);
-  const format = n => n.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  const format = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
   const project = p => view === 'xy' ? [p[0], -p[1]] : [(p[0] - p[1]) * .8660254, (p[0] + p[1]) * .5 - p[2]];
   const screen = p => { const q = project(p); return [q[0] * scale + offset[0], q[1] * scale + offset[1]]; };
   function applyTheme(theme, persist = false) {
@@ -550,8 +550,8 @@ SOFTWARE.
     for (const key of ['grid', 'origin', 'tool', 'tool-halo', 'sequence-bg']) canvasColors[key] = styles.getPropertyValue('--' + key).trim();
     const light = theme === 'light';
     $('theme-toggle').textContent = light ? '☾ Dark mode' : '☀ Light mode';
-    $('theme-toggle').setAttribute('aria-label', light ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
-    $('theme-toggle').title = light ? 'Tema saat ini: terang' : 'Tema saat ini: gelap';
+    $('theme-toggle').setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    $('theme-toggle').title = light ? 'Current theme: light' : 'Current theme: dark';
     document.querySelector('meta[name="theme-color"]').content = light ? '#edf1f6' : '#0c1017';
     renderFiles(); updatePosition(); draw();
   }
@@ -559,7 +559,7 @@ SOFTWARE.
   function pause() {
     playing = false;
     if (animationId !== null) cancelAnimationFrame(animationId);
-    animationId = null; $('play').textContent = '▶ Mulai';
+    animationId = null; $('play').textContent = '▶ Play';
   }
   function seek(seconds) {
     elapsed = Math.max(0, Math.min(seconds, active()?.data.duration || 0));
@@ -572,24 +572,24 @@ SOFTWARE.
   }
   function renderFiles() {
     $('files').replaceChildren();
-    $('count').textContent = `${files.length} file`;
+    $('count').textContent = `${files.length} ${files.length === 1 ? 'file' : 'files'}`;
     if (!files.length) {
       const empty = document.createElement('p'); empty.className = 'empty-list';
-      empty.textContent = 'Belum ada file. Tambahkan program atau muat contoh.'; $('files').append(empty);
+      empty.textContent = 'No files yet. Add a program or load examples.'; $('files').append(empty);
     }
     for (const file of files) {
       const row = document.createElement('div'); row.className = 'file' + (file.id === activeId ? ' active' : '');
       const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = file.visible;
-      checkbox.setAttribute('aria-label', `Tampilkan ${file.name}`);
+      checkbox.setAttribute('aria-label', `Show ${file.name}`);
       checkbox.onchange = () => { file.visible = checkbox.checked; draw(); };
       const color = document.createElement('span'); color.className = 'file-color'; color.style.background = fileColor(file);
       const button = document.createElement('button'); button.className = 'file-select'; button.title = file.name;
       button.setAttribute('aria-pressed', String(file.id === activeId));
       const name = document.createElement('strong'); name.textContent = file.name;
-      const meta = document.createElement('small'); meta.textContent = `${format(file.data.lines.length)} baris · ${format(file.data.length)} mm`;
+      const meta = document.createElement('small'); meta.textContent = `${format(file.data.lines.length)} lines · ${format(file.data.length)} mm`;
       button.append(name, meta); button.onclick = () => selectFile(file.id);
       const remove = document.createElement('button'); remove.className = 'remove'; remove.textContent = '×';
-      remove.setAttribute('aria-label', `Hapus ${file.name}`);
+      remove.setAttribute('aria-label', `Remove ${file.name}`);
       remove.onclick = () => {
         const index = files.indexOf(file); files.splice(index, 1);
         if (file.id === activeId) {
@@ -607,22 +607,22 @@ SOFTWARE.
     $('stat-lines').textContent = data ? format(data.lines.length) : '—';
     $('stat-length').textContent = data ? `${format(data.length)} mm` : '—';
     $('stat-size').textContent = data ? data.bounds.max.map((n, i) => format(n - data.bounds.min[i])).join(' / ') + ' mm' : '—';
-    $('stat-time').textContent = data ? `${format(data.duration / 60)} menit` : '—';
+    $('stat-time').textContent = data ? `${format(data.duration / 60)} min` : '—';
     $('play').disabled = $('progress').disabled = !data?.segments.length;
-    $('code-title').textContent = file?.name || 'Tidak ada file aktif';
-    $('warning-title').textContent = `Catatan parser${data ? ` (${data.warnings.length})` : ''}`;
-    $('warnings').textContent = data?.warnings.join('\n\n') || 'Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.';
+    $('code-title').textContent = file?.name || 'No active file';
+    $('warning-title').textContent = `Parser notes${data ? ` (${data.warnings.length})` : ''}`;
+    $('warnings').textContent = data?.warnings.join('\n\n') || 'Supports G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, and G94 feed. Arcs are displayed in the XY plane.';
     renderSequences();
   }
   function renderSequences() {
     const sequences = active()?.data.sequences || [], select = $('sequence-select');
     select.replaceChildren();
     const placeholder = document.createElement('option'); placeholder.value = '';
-    placeholder.textContent = sequences.length ? 'Pilih sequence…' : 'Belum ada sequence mark/burn';
+    placeholder.textContent = sequences.length ? 'Select a sequence…' : 'No mark/burn sequences';
     select.append(placeholder);
     for (const seq of sequences) {
       const option = document.createElement('option'); option.value = seq.id;
-      option.textContent = `#${seq.id} · baris ${seq.line + 1} · ${format(seq.length)} mm`;
+      option.textContent = `#${seq.id} · line ${seq.line + 1} · ${format(seq.length)} mm`;
       select.append(option);
     }
     select.disabled = !sequences.length;
@@ -632,7 +632,7 @@ SOFTWARE.
   function renderCode() {
     highlighted = null; segmentsEndByLine = new Map(); $('code').replaceChildren();
     const data = active()?.data;
-    if (!data) { const p = document.createElement('p'); p.className = 'empty-list'; p.textContent = 'Kode program akan tampil di sini.'; $('code').append(p); return; }
+    if (!data) { const p = document.createElement('p'); p.className = 'empty-list'; p.textContent = 'Program code will appear here.'; $('code').append(p); return; }
     const lineProcesses = new Map();
     data.segments.forEach(s => { segmentsEndByLine.set(s.line, s.end); lineProcesses.set(s.line, s); });
     // Keep the DOM bounded; full parsing is unaffected.
@@ -652,7 +652,7 @@ SOFTWARE.
     }
     if (data.lines.length > maxLines) {
       const note = document.createElement('p'); note.className = 'empty-list';
-      note.textContent = 'Panel kode dibatasi 8.000 baris. Seluruh gerakan tetap diproses.'; fragment.append(note);
+      note.textContent = 'The code panel is limited to 8,000 lines. All motion is still processed.'; fragment.append(note);
     }
     $('code').append(fragment); $('code').scrollTop = 0;
   }
@@ -767,11 +767,11 @@ SOFTWARE.
       }
     }
     const visibleCount = files.filter(f => f.visible).length;
-    $('scene-label').textContent = files.length ? `${visibleCount} file terlihat · ${file?.name || 'Tanpa file aktif'}` : 'Workspace kosong';
+    $('scene-label').textContent = files.length ? `${visibleCount} ${visibleCount === 1 ? 'file' : 'files'} visible · ${file?.name || 'No active file'}` : 'Empty workspace';
   }
   function addProgram(name, text) {
-    if (files.length >= 20) throw new Error('Maksimum 20 file dalam satu workspace.');
-    if (text.includes('\0')) throw new Error('File biner tidak didukung. Gunakan file teks G-code.');
+    if (files.length >= 20) throw new Error('A workspace can contain up to 20 files.');
+    if (text.includes('\0')) throw new Error('Binary files are not supported. Use a plain-text G-code file.');
     const data = NCParser.parseGCode(text, processCodes);
     const file = { id: nextId++, name, data, visible: true, color: colors[files.length % colors.length] };
     files.push(file); return file;
@@ -780,20 +780,20 @@ SOFTWARE.
     const errors = [], loaded = [];
     for (const file of input) {
       try {
-        if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran maksimum 5 MB per file.');
+        if (file.size > 5 * 1024 * 1024) throw new Error('Maximum file size is 5 MB.');
         loaded.push(addProgram(file.name, await file.text()));
       } catch (error) { errors.push(`${file.name}: ${error.message}`); }
     }
     if (loaded.length) {
       activeId = loaded[0].id; reset(); renderFiles(); renderCode(); updateStats(); updatePosition(); fit();
     }
-    const message = `${loaded.length} file dimuat${errors.length ? '. ' + errors.join(' | ') : '. Periksa catatan parser sebelum memakai hasil.'}`;
+    const message = `${loaded.length} ${loaded.length === 1 ? 'file' : 'files'} loaded${errors.length ? '. ' + errors.join(' | ') : '. Review the parser notes before using the results.'}`;
     status(message);
     if (errors.length) alert(errors.join('\n'));
   }
   function demo() {
     try {
-      const first = addProgram('01-pocket.nc', `(CONTOH POCKET - mm)
+      const first = addProgram('01-pocket.nc', `(POCKET EXAMPLE - mm)
 G21 G17 G90 G94
 G0 X10 Y10 Z5
 M07 (BURN ON - default dialect)
@@ -815,7 +815,7 @@ M10
 G0 Z5
 M5
 M30`);
-      addProgram('02-circular.nc', `(CONTOH BUSUR DAN HELIX)
+      addProgram('02-circular.nc', `(ARC AND HELIX EXAMPLE)
 G21 G17 G90 G94
 G0 X145 Y35 Z5
 M07 (BURN ON - default dialect)
@@ -828,7 +828,7 @@ G0 Z8
 M5
 M30`);
       activeId = first.id; reset(); renderFiles(); renderCode(); updateStats(); updatePosition(); fit();
-      status('Dua contoh dimuat (kode default M09/M10 mark, M07/M08 burn). Periksa pengaturan jika warna tidak sesuai.');
+      status('Two examples loaded (default codes: M09/M10 mark, M07/M08 burn). Check the settings if colors do not match.');
     } catch (error) { status(error.message); }
   }
   $('upload').onclick = $('dropzone').onclick = () => $('file-input').click();
@@ -849,7 +849,7 @@ M30`);
     if (playing) { pause(); return; }
     if (!active()?.data.duration) return;
     if (elapsed >= active().data.duration) seek(0);
-    playing = true; lastTime = performance.now(); $('play').textContent = 'Ⅱ Jeda'; animationId = requestAnimationFrame(tick);
+    playing = true; lastTime = performance.now(); $('play').textContent = 'Ⅱ Pause'; animationId = requestAnimationFrame(tick);
   };
   function tick(now) {
     if (!playing) return;
@@ -857,7 +857,7 @@ M30`);
     if (!data) { pause(); return; }
     elapsed = Math.min(data.duration, elapsed + Math.min((now - lastTime) / 1000, .1) * Number($('speed').value));
     lastTime = now; updatePosition(); draw();
-    if (elapsed >= data.duration) { pause(); status('Simulasi selesai.'); } else animationId = requestAnimationFrame(tick);
+    if (elapsed >= data.duration) { pause(); status('Simulation complete.'); } else animationId = requestAnimationFrame(tick);
   }
   $('reset').onclick = reset;
   $('show-sequences').onchange = draw;
@@ -881,7 +881,7 @@ M30`);
       const codes = {};
       for (const [key, id] of [['markOn', 'mark-on'], ['markOff', 'mark-off'], ['burnOn', 'burn-on'], ['burnOff', 'burn-off']]) {
         const value = $(id).value.trim();
-        if (!/^M?\d{1,3}$/i.test(value)) throw new Error('Format kode harus berupa M diikuti 1–3 digit, misalnya M09.');
+        if (!/^M?\d{1,3}$/i.test(value)) throw new Error('Enter M followed by 1–3 digits, for example M09.');
         codes[key] = Number(value.replace(/^M/i, ''));
       }
       // Validate even with no files, and only commit after all programs parse.
@@ -889,8 +889,8 @@ M30`);
       const parsed = files.map(f => NCParser.parseGCode(f.data.lines.join('\n'), codes));
       pause(); processCodes = codes; files.forEach((f, i) => { f.data = parsed[i]; });
       elapsed = 0; renderFiles(); renderCode(); updateStats(); updatePosition(); draw();
-      $('process-feedback').textContent = 'Diterapkan ke semua file.';
-      status('Klasifikasi mark/burn dan sequence diproses ulang. Isi G-code tidak berubah.');
+      $('process-feedback').textContent = 'Applied to all files.';
+      status('Mark/burn classification and sequences reprocessed. G-code content is unchanged.');
     } catch (error) { $('process-feedback').textContent = error.message; status(error.message); }
   };
   $('progress').oninput = () => { pause(); seek(Number($('progress').value) / 1000 * (active()?.data.duration || 0)); };
@@ -899,7 +899,7 @@ M30`);
     button.onclick = () => {
       view = button.dataset.view;
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('selected', b === button));
-      $('view-label').textContent = view === 'xy' ? '/ XY' : '/ 3D Isometrik'; fit();
+      $('view-label').textContent = view === 'xy' ? '/ XY' : '/ 3D Isometric'; fit();
     };
   });
   function zoom(factor, x = width / 2, y = height / 2) {

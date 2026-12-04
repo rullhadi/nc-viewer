@@ -1,127 +1,130 @@
 # RullLabs NC Viewer
 
-Web viewer G-code dalam **satu file `index.html` mandiri**, berlisensi **MIT**.
-CSS dan JavaScript tertanam di dalam HTML untuk menjalankan simulasi:
-tidak ada file `.js`/`.css` terpisah, library eksternal, CDN, atau backend.
+A browser-based CNC G-code viewer in **one standalone `index.html` file**,
+released under the **MIT License**. CSS and JavaScript are embedded in the
+HTML; there are no separate runtime assets, external libraries, CDN requests,
+build requirements, or backend.
 
-## Menjalankan
+## Getting started
 
-Buka `index.html` langsung di browser modern (Chrome, Edge, Firefox), atau
-unggah **hanya `index.html`** ke hosting statis. Tidak perlu instalasi atau build.
-Tidak ada file program yang dikirim ke server. Bisa dipakai offline.
+Open `index.html` in a modern browser (Chrome, Edge, or Firefox), or upload
+**only `index.html`** to static hosting. It also works offline. Program files
+are processed locally and are not uploaded to a server.
 
-Repository juga menyertakan `README.md` sebagai dokumentasi dan `LICENSE`
-sebagai lisensi distribusi; keduanya bukan dependensi runtime.
-Teks lengkap lisensi juga tertanam dalam HTML sehingga tetap ikut jika
-hanya file HTML yang disalin.
+`README.md` and `LICENSE` are documentation, not runtime dependencies.
+The full MIT license is also embedded in the HTML so it accompanies
+standalone copies.
 
-## SEO dan pengindeksan
+## Usage
 
-`index.html` menyertakan judul/deskripsi, canonical, robots meta,
-Open Graph, Twitter Card, structured data WebApplication, dan konten
-penjelasan yang tersedia langsung dalam HTML tanpa menunggu JavaScript.
-Web tetap satu file; tidak memerlukan plugin atau layanan SEO.
+1. Click **Add files**, or drag and drop multiple plain-text G-code files.
+2. Check the files you want to display together. Click a filename to select
+   the active program. Each file retains its original coordinates.
+3. Click **Play**, choose a speed, or scrub through the simulation.
+4. Click a motion line in the code panel to jump to its tool position.
+5. The default view is **XY** on every page load. **3D Iso** is optional.
+   Scroll or use the buttons to zoom, drag to pan, and click **Fit** to
+   frame all visible files.
+6. Click **Load examples** to add two sample programs.
+7. Switch between **Light mode / Dark mode** without resetting playback.
+   By default, the page follows the browser/system theme, including live
+   changes. A manual choice is saved locally and takes priority on later
+   visits. Switching still works if browser storage is blocked, but the
+   preference then lasts only for the current session.
 
-URL utama ditetapkan ke **https://ncviewer.rulllabs.my.id/**.
-Jika domain berubah, perbarui canonical, `og:url`, dan URL/ID pada JSON-LD.
+The interface uses a **Liquid Glass** style with translucent panels,
+backdrop blur, reflective edges, and rounded controls. Browsers without
+backdrop-filter support fall back to solid panels.
 
-Setelah mengganti versi live:
+## Cutting sequences, marking, and burning
 
-1. Pastikan halaman publik memakai HTTPS dan mengembalikan HTTP 200,
-   tanpa login, challenge untuk crawler, atau header `X-Robots-Tag: noindex`.
-2. Pastikan konfigurasi `robots.txt` hosting tidak memblokir Googlebot
-   atau seluruh situs dengan `Disallow: /`. Meta robots tidak dapat
-   membatalkan pemblokiran crawling pada server.
-3. Verifikasi domain di Google Search Console, periksa URL utama melalui
-   **URL Inspection**, lalu pilih **Request Indexing**.
-4. Arahkan varian `/index.html` dan HTTP ke URL HTTPS utama menggunakan
-   redirect permanen dari hosting jika tersedia.
+- **Mark:** orange dashed paths. Default ON `M09`, OFF `M10`.
+- **Burn:** red solid paths. Default ON `M07`, OFF `M08`.
+- **Rapid G0:** gray dashed paths; not included in sequences.
+- **Unclassified feed:** file color; never automatically treated as mark/burn.
+- **Sequence numbers:** numeric labels `1`, `2`, etc. at the start of paths
+  in the active file. Numbering follows the combined mark/burn execution
+  order within each file. It is not the G-code N number or an optimized
+  cutting order.
+- A sequence is a continuous feed run with mark/burn active. OFF, a new ON
+  (including repeated ON), a process change, or rapid splits the sequence.
+  ON without motion creates no empty sequence. Interpolated segments of
+  one arc belong to the same sequence.
+- Select a sequence or use the arrow buttons to jump to its beginning.
+  The current process and sequence are displayed during playback.
+- Open **M-code settings · Mark / Burn**, adjust the four ON/OFF codes,
+  and click **Apply & reprocess**. All files are reclassified without
+  changing their G-code. Playback resets to the beginning. These settings
+  are page-session only and are not retained after reloading.
+- Codes must be distinct M0–M999 values, excluding M2/M30/M98/M99.
+  OFF affects only its matching active process. Process commands apply
+  before motion on the same block.
+- M11/M12 are not automatically treated as ON. M-code meanings vary by
+  machine: M7/M8/M9 are also commonly coolant commands. Verify settings
+  against your controller documentation; colors do not verify physical
+  machine behavior.
 
-Canonical dan izin indexing bukan jaminan masuk hasil pencarian atau
-peringkat tertentu. File lokal dan repository GitHub saja tidak menggantikan
-publikasi halaman pada domain utama. Sitemap opsional untuk situs satu halaman.
+## Supported commands and limitations
 
-## Penggunaan
+- G0/G1: linear XYZ motion.
+- G2/G3: XY arcs using I/J or R, including full I/J circles and Z
+  interpolation (helices).
+- G20/G21: inches/millimeters, converted to millimeters internally.
+- G90/G91: absolute/incremental endpoints; default G90.
+- G90.1/G91.1: absolute/incremental arc centers; default incremental,
+  independent of endpoint coordinate mode.
+- G94 feed in units/minute, default 300 mm/min. Rapid assumes 3,000 mm/min.
+- M2/M30 end parsing. Only the four configured mark/burn M-codes affect
+  classification. Other M-codes are ignored, except subprogram commands
+  that stop parsing. Classification does not alter geometry.
+- Unknown G-codes, macros, and subprograms stop parsing with a note.
+  Only the successfully processed portion is displayed.
+- G18/G19 arcs, canned cycles, G54–G59/G92 offsets, G41/G42 compensation,
+  tool-length compensation, G93/G95, and machine transformations are
+  unsupported.
+- The 3D view is a fixed isometric projection, not a 3D machine model.
+- Time estimates use distance and feed only, not actual machine cycle time.
+- Limits: 20 files, 5 MB/file, 250,000 segments/file, and 8,000 displayed
+  code lines. Parsing is not limited by the code panel's display cap.
+- Arcs use polyline approximations with up to 4,096 segments per arc.
 
-1. Klik **Tambah file** atau drag-and-drop beberapa file teks G-code.
-2. Centang file yang ingin ditampilkan bersamaan. Klik nama untuk memilih
-   program aktif; koordinat asli tiap file dipertahankan.
-3. Klik **Mulai**, pilih kecepatan, atau geser slider simulasi.
-4. Klik baris gerak pada panel kode untuk melompat ke posisi tersebut.
-5. Pilih **XY** atau **3D Iso**, scroll/tombol untuk zoom, seret untuk pan,
-   dan **Fit** untuk menyesuaikan semua file yang terlihat.
-6. **Muat contoh** menambahkan dua program untuk mencoba fitur.
-7. Tombol **Light mode / Dark mode** di header mengganti tema seluruh UI
-   dan kanvas tanpa mereset file atau playback. Pilihan tersimpan lokal
-   di browser; default mengikuti preferensi browser/sistem dan perubahan
-   tema sistem secara langsung selama pengguna belum memilih tema manual.
-   Pilihan manual diprioritaskan pada kunjungan berikutnya. Jika penyimpanan
-   browser diblokir, tombol tetap berfungsi untuk sesi saat ini.
+**Not a machine safety check:** there is no material-removal, collision,
+kinematics, or postprocessor validation. Always verify programs with an
+appropriate simulator or controller before operating a CNC machine.
 
-Tampilan menggunakan gaya **Liquid Glass** orisinal: panel translucent,
-backdrop blur, tepi reflektif, dan kontrol membulat. Light/Dark tersedia;
-browser tanpa dukungan backdrop blur memakai panel solid sebagai fallback.
+## SEO and indexing
 
-## Sequence pemotongan, marking, dan burning
+The HTML includes a title and description, canonical URL, robots meta,
+Open Graph, Twitter Card, WebApplication structured data, and explanatory
+content available without waiting for JavaScript. All page content and
+metadata are in English.
 
-- **Mark**: oranye, garis putus-putus. Default ON `M09`, OFF `M10`.
-- **Burn**: merah, garis penuh. Default ON `M07`, OFF `M08`.
-- **Rapid G0**: abu-abu putus-putus, tidak termasuk sequence.
-- **Feed tanpa status**: warna file, tidak otomatis dianggap mark/burn.
-- **No. sequence** menampilkan label angka `1`, `2`, dst. tanpa tanda mark/burn pada awal jalur
-  file aktif. Nomor global per file mengikuti urutan eksekusi mark dan burn,
-  bukan nomor N pada G-code dan bukan hasil optimasi urutan potong.
-- Satu sequence adalah rangkaian feed saat mark/burn aktif. OFF, ON baru
-  (termasuk ON berulang), pergantian proses, atau rapid memutus sequence.
-  ON tanpa gerakan tidak menghasilkan sequence kosong. Segmen interpolasi
-  satu busur tetap berada dalam sequence yang sama.
-- Pilih sequence atau tombol panah untuk melompat ke awal sequence.
-  Status proses dan sequence aktif ditampilkan selama playback.
-- Buka **Pengaturan kode M · Mark / Burn** untuk menyesuaikan empat kode
-  ON/OFF, lalu **Terapkan & proses ulang**. Semua file diklasifikasi ulang
-  tanpa mengubah isi G-code; playback kembali ke awal. Pengaturan berlaku
-  pada sesi halaman, tidak disimpan setelah reload.
-- Empat kode harus berbeda, berupa M0–M999, selain M2/M30/M98/M99.
-  Kode OFF hanya mematikan proses yang sesuai. Perintah proses diterapkan
-  sebelum gerak pada baris yang sama.
-- M11/M12 tidak otomatis dianggap ON. Arti kode M bergantung pada mesin:
-  M7/M8/M9 misalnya juga umum dipakai sebagai coolant. Pastikan pengaturan
-  sesuai dokumentasi controller; warna bukan verifikasi proses fisik.
+The primary URL is **https://ncviewer.rulllabs.my.id/**. If it changes,
+update the canonical, `og:url`, and JSON-LD URL/ID.
 
-## Dukungan dan batasan
+After deploying:
 
-- G0/G1: gerak linear XYZ; G2/G3: busur XY dengan I/J atau R, termasuk
-  lingkaran penuh I/J dan interpolasi Z (helix).
-- G20/G21: inch/mm, dikonversi ke mm.
-- G90/G91: koordinat absolut/incremental. Default G90.
-- G90.1/G91.1: pusat busur absolut/incremental. Default incremental,
-  terpisah dari mode koordinat endpoint.
-- Feed G94 dalam unit/menit, default 300 mm/menit. Rapid 3.000 mm/menit.
-- M2/M30 mengakhiri parsing. Hanya empat kode M yang dikonfigurasi untuk
-  mark/burn yang memengaruhi klasifikasi warna; kode M lainnya diabaikan
-  kecuali subprogram yang menghentikan parsing. Geometri tidak diubah.
-- G-code yang tidak dikenal, makro, dan subprogram menghentikan parsing
-  dengan catatan; viewer hanya menampilkan bagian yang berhasil diproses.
-- Busur G18/G19, canned cycle, offset G54–G59/G92, kompensasi G41/G42,
-  kompensasi panjang tool, G93/G95, dan transformasi mesin tidak didukung.
-- Tampilan 3D adalah proyeksi isometrik tetap, bukan model mesin 3D.
-- Estimasi waktu hanya berdasarkan jarak dan feed; bukan cycle time aktual.
-- Maksimum 20 file, 5 MB/file, 250.000 segmen/file; panel kode dibatasi
-  8.000 baris, parsing tetap mencakup semua baris sampai akhir/fitur tak didukung.
-- Batas busur memakai pendekatan polyline, maksimum 4.096 segmen/busur.
+1. Ensure the public HTTPS page returns HTTP 200 without login, crawler
+   challenges, or an `X-Robots-Tag: noindex` header.
+2. Ensure hosting `robots.txt` does not block Googlebot or the whole site
+   with `Disallow: /`. Robots meta cannot override server crawling blocks.
+3. Verify the domain in Google Search Console, inspect the primary URL,
+   and select **Request Indexing**.
+4. Where possible, permanently redirect HTTP and `/index.html` variants
+   to the primary HTTPS URL through hosting configuration.
 
-**Bukan pemeriksaan keselamatan mesin:** tidak ada simulasi pengikisan material,
-tabrakan, kinematika, atau validasi postprocessor. Selalu verifikasi pada
-simulator/controller yang sesuai sebelum menjalankan mesin CNC.
+Canonical and indexing permissions do not guarantee search inclusion or
+rankings. Local files and the GitHub repository do not replace deployment
+on the primary domain. A sitemap is optional for a single-page site.
 
-## Pemeriksaan
+## Checking the viewer
 
-Klik **Muat contoh** untuk memeriksa multi-file, mark/burn, sequence,
-playback, zoom, dan pergantian tema langsung dari browser.
-Versi satu file telah diperiksa dengan pengujian parser dan inisialisasi
-tema saat proses penggabungan.
+Use **Load examples** to check multiple files, marking/burning, numeric
+sequences, playback, zoom, and theme switching in your browser.
+The single-file build was checked with parser and theme initialization
+tests during consolidation.
 
-## Lisensi
+## License
 
-Seluruh kode asli dalam folder ini tersedia di bawah [MIT License](LICENSE).
-Pertahankan teks lisensi dan pemberitahuan hak cipta saat mendistribusikan.
+Original project code is available under the [MIT License](LICENSE).
+Retain the full license and copyright notice when redistributing.
