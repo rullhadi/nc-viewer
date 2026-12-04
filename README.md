@@ -95,3 +95,25 @@ node tests/parser.test.cjs
 
 Seluruh kode asli dalam folder ini tersedia di bawah [MIT License](LICENSE).
 Pertahankan teks lisensi dan pemberitahuan hak cipta saat mendistribusikan.
+
+## Source & Credits
+
+| Keterangan | Sumber |
+| --- | --- |
+| Source code proyek | [rullhadi/nc-viewer](https://github.com/rullhadi/nc-viewer) |
+| Lisensi kode proyek | [MIT License — Copyright (c) 2026 RullLabs](https://github.com/rullhadi/nc-viewer/blob/main/LICENSE) |
+| Referensi fitur | [ncviewer.rulllabs.my.id](https://ncviewer.rulllabs.my.id/) — inspirasi fitur saja, bukan sumber kode |
+| Catatan asal kode | [PROVENANCE.md](PROVENANCE.md) |
+
+Kode HTML/CSS/JavaScript, parser G-code, dan pengujian dibuat sebagai
+implementasi baru untuk proyek ini dengan bantuan AI (OpenAI melalui
+OpenCode). Proyek ini tidak mengambil atau mem-fork source code viewer
+MIT pihak ketiga, serta tidak membundel library/aset pihak ketiga.
+
+Lisensi MIT pada repository ini berlaku untuk kode proyek ini; bukan klaim
+bahwa situs referensi juga berlisensi MIT. Tidak ada klaim afiliasi atau
+dukungan resmi dari situs referensi.
+
+Jika menggunakan atau mendistribusikan ulang kode ini, sertakan teks lengkap
+`LICENSE` beserta pemberitahuan hak ciptanya. Tautan kredit saja tidak
+menggantikan kewajiban menyertakan lisensi.
