@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>RullLabs · NC Viewer</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liquid-glass.css">
+  <script defer src="parser.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon">⌘</span><span>RullLabs <b>NC Viewer</b><small>G-CODE VISUALIZER / V1.0</small></span></a>
+    <div class="header-actions"><span class="local"><i></i> Diproses lokal di browser</span><button id="theme-toggle" type="button" aria-label="Ganti tema">☀ Light mode</button><button id="demo">Muat contoh</button><button class="primary" id="upload">＋ Tambah file</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar panel">
+      <div class="section-heading"><h2>Workspace</h2><span id="count" class="badge">0 file</span></div>
+      <button class="dropzone" id="dropzone"><span class="upload-icon">↥</span><strong>Masukkan file CNC</strong><span>Klik atau tarik beberapa file ke sini</span><small>.nc · .tap · .gcode · .cnc · .txt · .eia</small></button>
+      <input type="file" id="file-input" multiple accept=".nc,.tap,.gcode,.cnc,.txt,.eia" hidden>
+      <div class="list-heading">FILE PROGRAM <span>✓ tampilkan</span></div>
+      <div id="files" class="files"><p class="empty-list">Belum ada file.<br>Tambahkan program atau muat contoh.</p></div>
+      <div class="sidebar-bottom">
+        <h3>Ringkasan file aktif</h3>
+        <dl class="stats"><div><dt>Jumlah baris</dt><dd id="stat-lines">—</dd></div><div><dt>Panjang jalur</dt><dd id="stat-length">—</dd></div><div><dt>Dimensi X / Y / Z</dt><dd id="stat-size">—</dd></div><div><dt>Estimasi gerak*</dt><dd id="stat-time">—</dd></div></dl>
+        <p class="muted tiny">*Berdasarkan feed, tanpa akselerasi, dwell, atau pergantian tool. Rapid diasumsikan 3.000 mm/menit.</p>
+        <div class="privacy">◈ File tidak diunggah ke server.</div>
+      </div>
+    </aside>
+    <section class="viewer panel">
+      <div class="viewer-toolbar"><div><span class="eyebrow">TOOLPATH PREVIEW</span><h1>Simulasi CNC <span id="view-label">/ XY</span></h1></div><div class="view-actions"><div class="segmented"><button class="selected" data-view="xy">XY</button><button data-view="iso">3D Iso</button></div><button id="zoom-out" aria-label="Perkecil">−</button><button id="zoom-in" aria-label="Perbesar">＋</button><button id="fit">⊡ Fit</button></div></div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="canvas" aria-label="Pratinjau jalur CNC, seret untuk pan dan scroll untuk zoom"></canvas>
+        <div class="canvas-tags"><span><i class="green-dot"></i> <span id="scene-label">Workspace kosong</span></span><span>mm</span></div>
+        <div class="empty-canvas" id="empty"><span>⌁</span><h2>Program Anda, dalam perspektif.</h2><p>Masukkan G-code untuk melihat jalur CNC.<br>Bandingkan beberapa file dalam satu workspace.</p><button id="empty-demo">Coba program contoh →</button></div>
+        <div class="axis-label">Y ↑ <span>↗ Z</span><br>└── X →</div>
+        <div class="canvas-hint">Seret untuk geser · Scroll untuk zoom · Klik Fit untuk reset</div>
+      </div>
+      <div class="legend"><span><i class="mark-line"></i> Mark (M)</span><span><i class="burn-line"></i> Burn (B)</span><span><i class="cut-line"></i> Feed tanpa status (warna file)</span><span><i class="rapid-line"></i> Rapid G0</span><span><i class="tool-dot"></i> Posisi tool</span><label><input type="checkbox" id="rapid" checked> Rapid</label><label><input type="checkbox" id="show-sequences" checked> No. sequence</label></div>
+      <div class="process-readout"><span>PROSES <strong id="dro-process">—</strong></span><span>SEQUENCE <strong id="dro-sequence">—</strong></span><span id="sequence-summary">0 mark · 0 burn</span></div>
+      <div class="dro"><div><span>X</span><strong id="dro-x">0.000</strong></div><div><span>Y</span><strong id="dro-y">0.000</strong></div><div><span>Z</span><strong id="dro-z">0.000</strong></div><div><span>GERAK</span><strong id="dro-mode">—</strong></div><div><span>BARIS</span><strong id="dro-line">—</strong></div></div>
+      <div class="playback"><button id="reset" aria-label="Reset simulasi">↺</button><button class="primary play" id="play" disabled>▶ Mulai</button><input type="range" id="progress" min="0" max="1000" value="0" aria-label="Posisi simulasi" disabled><span id="percent">0%</span><select id="speed" aria-label="Kecepatan simulasi"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="50">50×</option></select></div>
+      <div class="sequence-controls"><button id="previous-sequence" aria-label="Sequence sebelumnya" disabled>←</button><select id="sequence-select" aria-label="Pilih sequence" disabled><option value="">Belum ada sequence</option></select><button id="next-sequence" aria-label="Sequence berikutnya" disabled>→</button></div>
+      <div class="simulation-note">Nomor dan navigasi sequence mengikuti file aktif, sesuai urutan program (bukan optimasi potong). Label sequence hanya berupa angka.</div>
+      <details class="process-settings"><summary>Pengaturan kode M · Mark / Burn</summary><form id="process-form">
+        <div class="process-fields"><label>Mark ON<input id="mark-on" value="M09" required pattern="[mM]?[0-9]{1,3}"></label><label>Mark OFF<input id="mark-off" value="M10" required pattern="[mM]?[0-9]{1,3}"></label><label>Burn ON<input id="burn-on" value="M07" required pattern="[mM]?[0-9]{1,3}"></label><label>Burn OFF<input id="burn-off" value="M08" required pattern="[mM]?[0-9]{1,3}"></label></div>
+        <p>Kode berbeda antar controller. Sesuaikan sebelum membaca hasil. Berlaku untuk semua file; tidak mengubah isi G-code.</p>
+        <button type="submit">Terapkan &amp; proses ulang</button><span id="process-feedback" role="status"></span>
+      </form></details>
+    </section>
+    <aside class="code-panel panel">
+      <div class="section-heading"><h2>Program G-code</h2><span class="badge">NC</span></div>
+      <div class="code-title" id="code-title">Tidak ada file aktif</div>
+      <div class="code-help">Klik baris gerak untuk melompat ke posisi tool.</div>
+      <div id="code" class="code"><p class="empty-list">Kode program akan tampil di sini.</p></div>
+      <details class="warnings"><summary id="warning-title">Catatan parser</summary><div id="warnings">Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.</div></details>
+    </aside>
+  </main>
+  <footer><span><i class="green-dot"></i> <span id="status" role="status">Siap menerima file</span></span><span>Pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. <a href="LICENSE">MIT License ↗</a></span></footer>
+</body>
+</html>

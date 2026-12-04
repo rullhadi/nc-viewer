@@ -1,0 +1,173 @@
+/* SPDX-License-Identifier: MIT
+ * Original Liquid Glass-inspired surfaces. No third-party assets.
+ */
+:root {
+  --glass: rgba(24, 34, 51, .72);
+  --glass-tint: rgba(128, 178, 245, .07);
+  --glass-edge: rgba(213, 233, 255, .18);
+  --glass-shine: rgba(235, 246, 255, .3);
+  --glass-shadow: rgba(0, 5, 18, .3);
+  --control: rgba(191, 215, 255, .07);
+  --control-hover: rgba(191, 215, 255, .14);
+  --inset-surface: rgba(7, 16, 30, .58);
+}
+:root[data-theme="light"] {
+  --glass: rgba(255, 255, 255, .68);
+  --glass-tint: rgba(255, 255, 255, .4);
+  --glass-edge: rgba(255, 255, 255, .86);
+  --glass-shine: rgba(255, 255, 255, .98);
+  --glass-shadow: rgba(63, 91, 135, .14);
+  --control: rgba(255, 255, 255, .5);
+  --control-hover: rgba(255, 255, 255, .85);
+  --inset-surface: rgba(241, 247, 254, .74);
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 4% 5%, #3884cb30, transparent 45%),
+    radial-gradient(ellipse at 95% 18%, #a080e82b, transparent 43%),
+    radial-gradient(ellipse at 40% 95%, #63c9b01a, transparent 48%);
+  background-attachment: fixed;
+}
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse at 4% 5%, #7db9fa55, transparent 45%),
+    radial-gradient(ellipse at 95% 18%, #c1a4f447, transparent 43%),
+    radial-gradient(ellipse at 40% 95%, #a7ded84d, transparent 48%);
+}
+.topbar, .panel {
+  background: linear-gradient(145deg, var(--glass-tint), transparent 40%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 #ffffff08,
+    0 14px 40px var(--glass-shadow);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+}
+.topbar {
+  margin: 16px 24px 0;
+  min-height: 80px;
+  padding: 16px 22px;
+  border-radius: 26px;
+}
+.workspace { padding-top: 18px; }
+.panel { border-radius: 24px; }
+.brand-icon {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #d3ffc1, #94d574);
+  box-shadow: inset 0 1px 1px #ffffffcc, 0 5px 14px #56a53a26;
+}
+button, select, [data-theme="light"] button, [data-theme="light"] select {
+  background: linear-gradient(175deg, #ffffff09, transparent 65%), var(--control);
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 #ffffff1c, 0 3px 9px #00000008;
+}
+button {
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+button:hover, [data-theme="light"] button:hover {
+  background: var(--control-hover);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 5px 16px var(--glass-shadow);
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+.primary, [data-theme="light"] .primary {
+  background: linear-gradient(170deg, #d2ffb9, #a6ed81);
+  color: #1b3513;
+  border-color: #d3f5bf99;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 4px 16px #88d75b24;
+}
+.primary:hover, [data-theme="light"] .primary:hover {
+  background: linear-gradient(170deg, #e1ffd1, #b8f195);
+}
+[data-theme="light"] .primary {
+  background: linear-gradient(170deg, #4b8b38, #327323);
+  color: #fff;
+}
+[data-theme="light"] .primary:hover { background: linear-gradient(170deg, #5b9c46, #3e7f2e); }
+.dropzone, [data-theme="light"] .dropzone {
+  border: 1px dashed #9acb8680;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #a6ed8110, transparent), var(--control);
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.file { border-radius: 14px; }
+.file.active, [data-theme="light"] .file.active {
+  background: linear-gradient(135deg, #a6ed8122, #a6ed8108);
+  border-color: #9cc98966;
+  box-shadow: inset 0 1px 0 #dfffcb28;
+}
+.file-select, .remove, .code-line,
+[data-theme="light"] .file-select, [data-theme="light"] .remove,
+[data-theme="light"] .code-line {
+  background: transparent;
+  box-shadow: none;
+}
+.file-select { border-radius: 5px; }
+.remove { border-radius: 50%; }
+.code-line, [data-theme="light"] .code-line { border-radius: 0; }
+.badge, .privacy, [data-theme="light"] .badge, [data-theme="light"] .privacy {
+  background: var(--control);
+  color: var(--muted);
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.badge { border-radius: 999px; }
+.segmented, [data-theme="light"] .segmented {
+  background: var(--inset-surface);
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 4px #00000012;
+}
+.segmented button, [data-theme="light"] .segmented button { box-shadow: none; }
+.segmented .selected, [data-theme="light"] .segmented .selected {
+  background: var(--control-hover);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 2px 6px #00000012;
+}
+.canvas-wrap, [data-theme="light"] .canvas-wrap {
+  background: var(--inset-surface);
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  margin: 0 12px;
+  width: calc(100% - 24px);
+  box-shadow: inset 0 1px 10px #00000016;
+}
+.canvas-tags>span, [data-theme="light"] .canvas-tags>span {
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 #ffffff1c;
+}
+.dro, .code, [data-theme="light"] .dro, [data-theme="light"] .code {
+  background: var(--inset-surface);
+}
+.dro { border-radius: 15px; border-color: var(--glass-edge); box-shadow: inset 0 1px 3px #0000000c; }
+.code-title, [data-theme="light"] .code-title {
+  background: var(--control);
+  color: var(--accent);
+  border-color: var(--glass-edge);
+}
+.code-line.current, [data-theme="light"] .code-line.current {
+  background: #a6ed811f;
+  box-shadow: inset 0 1px 0 #ffffff10;
+}
+.process-fields input, [data-theme="light"] .process-fields input {
+  background: var(--inset-surface);
+  border-color: var(--glass-edge);
+  border-radius: 12px;
+}
+.process-settings, .warnings { border-color: var(--glass-edge); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .panel { background: var(--panel); }
+}
+@media (max-width: 700px) {
+  .topbar { margin: 12px 12px 0; padding: 15px; border-radius: 22px; }
+  .panel { border-radius: 21px; }
+  .workspace { padding-top: 12px; }
+  .canvas-wrap { margin-inline: 8px; width: calc(100% - 16px); border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active:not(:disabled) { transform: none; }
+}
