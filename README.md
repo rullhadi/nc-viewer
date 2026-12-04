@@ -1,14 +1,19 @@
 # RullLabs NC Viewer
 
-Web viewer G-code berbasis HTML, CSS, dan JavaScript murni. Implementasi baru
-berlisensi **MIT**, tanpa library eksternal, CDN, build, atau backend.
-Situs referensi hanya digunakan sebagai inspirasi fitur, bukan sumber kode.
+Web viewer G-code dalam **satu file `index.html` mandiri**, berlisensi **MIT**.
+CSS dan JavaScript tertanam di dalam HTML untuk menjalankan simulasi:
+tidak ada file `.js`/`.css` terpisah, library eksternal, CDN, atau backend.
 
 ## Menjalankan
 
 Buka `index.html` langsung di browser modern (Chrome, Edge, Firefox), atau
-unggah seluruh folder ini ke hosting statis. Tidak perlu `npm install`.
+unggah **hanya `index.html`** ke hosting statis. Tidak perlu instalasi atau build.
 Tidak ada file program yang dikirim ke server. Bisa dipakai offline.
+
+Repository juga menyertakan `README.md` sebagai dokumentasi dan `LICENSE`
+sebagai lisensi distribusi; keduanya bukan dependensi runtime.
+Teks lengkap lisensi juga tertanam dalam HTML sehingga tetap ikut jika
+hanya file HTML yang disalin.
 
 ## Penggunaan
 
@@ -83,37 +88,14 @@ browser tanpa dukungan backdrop blur memakai panel solid sebagai fallback.
 tabrakan, kinematika, atau validasi postprocessor. Selalu verifikasi pada
 simulator/controller yang sesuai sebelum menjalankan mesin CNC.
 
-## Pengujian parser
+## Pemeriksaan
 
-Dengan Node.js:
-
-```sh
-node tests/parser.test.cjs
-```
+Klik **Muat contoh** untuk memeriksa multi-file, mark/burn, sequence,
+playback, zoom, dan pergantian tema langsung dari browser.
+Versi satu file telah diperiksa dengan pengujian parser dan inisialisasi
+tema saat proses penggabungan.
 
 ## Lisensi
 
 Seluruh kode asli dalam folder ini tersedia di bawah [MIT License](LICENSE).
 Pertahankan teks lisensi dan pemberitahuan hak cipta saat mendistribusikan.
-
-## Source & Credits
-
-| Keterangan | Sumber |
-| --- | --- |
-| Source code proyek | [rullhadi/nc-viewer](https://github.com/rullhadi/nc-viewer) |
-| Lisensi kode proyek | [MIT License — Copyright (c) 2026 RullLabs](https://github.com/rullhadi/nc-viewer/blob/main/LICENSE) |
-| Referensi fitur | [ncviewer.rulllabs.my.id](https://ncviewer.rulllabs.my.id/) — inspirasi fitur saja, bukan sumber kode |
-| Catatan asal kode | [PROVENANCE.md](PROVENANCE.md) |
-
-Kode HTML/CSS/JavaScript, parser G-code, dan pengujian dibuat sebagai
-implementasi baru untuk proyek ini dengan bantuan AI (OpenAI melalui
-OpenCode). Proyek ini tidak mengambil atau mem-fork source code viewer
-MIT pihak ketiga, serta tidak membundel library/aset pihak ketiga.
-
-Lisensi MIT pada repository ini berlaku untuk kode proyek ini; bukan klaim
-bahwa situs referensi juga berlisensi MIT. Tidak ada klaim afiliasi atau
-dukungan resmi dari situs referensi.
-
-Jika menggunakan atau mendistribusikan ulang kode ini, sertakan teks lengkap
-`LICENSE` beserta pemberitahuan hak ciptanya. Tautan kredit saja tidak
-menggantikan kewajiban menyertakan lisensi.

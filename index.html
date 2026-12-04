@@ -5,11 +5,240 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10151d">
   <title>RullLabs · NC Viewer</title>
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="liquid-glass.css">
-  <script defer src="parser.js"></script>
-  <script defer src="app.js"></script>
+  <script data-component="theme">
+/* SPDX-License-Identifier: MIT */
+// Run before the stylesheet to avoid a flash of the wrong theme.
+(() => {
+  let saved;
+  try { saved = localStorage.getItem('nc-viewer-theme'); } catch (_) { /* Storage may be blocked. */ }
+  const manual = saved === 'light' || saved === 'dark';
+  document.documentElement.dataset.themeSource = manual ? 'manual' : 'system';
+  document.documentElement.dataset.theme = manual
+    ? saved : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+})();
+
+</script>
+  <style>
+/* SPDX-License-Identifier: MIT */
+:root{color-scheme:dark;--bg:#0c1017;--panel:#131922;--line:#252e3b;--muted:#8693a6;--text:#e9eef5;--accent:#a6ed81}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button,select{background:#1c2430;color:var(--text);border:1px solid #303b4b;border-radius:7px;padding:8px 12px}button{cursor:pointer;transition:background .15s}button:hover{background:#2a3645}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);color:#172311;border-color:var(--accent);font-weight:700}.primary:hover{background:#bcf79e}.topbar{min-height:88px;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-size:20px;letter-spacing:-.6px}.brand b{font-weight:400;color:var(--muted);padding-left:8px;border-left:1px solid #3b4551;margin-left:8px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}.brand-icon{background:var(--accent);color:#23321e;font-size:30px;border-radius:10px;width:43px;text-align:center}.header-actions{display:flex;align-items:center;gap:10px}.local{font-size:11px;color:var(--muted);margin-right:14px}.local i,.green-dot{display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:6px}.workspace{display:grid;grid-template-columns:260px minmax(320px,1fr) 290px;gap:16px;padding:22px 24px;max-width:2000px;margin:auto}.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}.sidebar,.code-panel{display:flex;flex-direction:column;min-width:0}.section-heading{padding:18px;display:flex;align-items:center;justify-content:space-between}h2,h3{margin:0;font-size:14px;font-weight:600}.badge{font-size:10px;background:#252f3c;color:#a8b5c7;border-radius:5px;padding:2px 7px}.dropzone{margin:0 14px 22px;border:1px dashed #3e5246;background:#17221d;padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:11px}.dropzone strong{color:var(--text);font-size:13px}.dropzone small{font-size:9px}.upload-icon{font-size:28px;color:var(--accent);line-height:1.3}.dragging{outline:2px dashed var(--accent);outline-offset:-5px}.list-heading{font-size:9px;letter-spacing:1.5px;color:var(--muted);display:flex;justify-content:space-between;padding:0 18px 10px}.list-heading span{letter-spacing:0}.files{padding:0 10px;max-height:350px;overflow:auto;min-height:125px}.file{display:flex;align-items:center;gap:8px;padding:12px 8px;border:1px solid transparent;border-radius:7px;margin-bottom:5px}.file.active{background:#222e29;border-color:#3c5540}.file input{accent-color:var(--accent)}.file-select{background:none;border:0;flex:1;min-width:0;text-align:left;padding:0}.file-select strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.file-select small{font-size:10px;color:var(--muted)}.file-color{width:6px;height:22px;border-radius:4px;flex-shrink:0}.remove{padding:0 4px;background:none;border:0;color:var(--muted);font-size:17px}.remove:hover{color:#ffa8a8}.sidebar-bottom{margin-top:auto;padding:18px 16px}.sidebar-bottom h3{font-size:11px;border-top:1px solid var(--line);padding-top:20px}.stats{margin:12px 0}.stats div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:11px}.stats dt{color:var(--muted)}.stats dd{margin:0;text-align:right;font-family:Consolas,monospace}.muted{color:var(--muted)}.tiny{font-size:10px}.privacy{margin-top:20px;padding:10px;background:#1a222c;border-radius:6px;color:#b1bfce;font-size:10px}.viewer-toolbar{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{color:var(--muted);font-size:9px;letter-spacing:1.6px}h1{font-size:16px;margin:3px 0 0;font-weight:600}h1 span{color:var(--muted);font-weight:400;font-size:12px}.view-actions{display:flex;align-items:center;gap:5px}.view-actions button{font-size:11px;padding:6px 8px}.segmented{display:flex;background:#0c1118;padding:3px;border:1px solid var(--line);border-radius:7px}.segmented button{background:transparent;border:0;color:var(--muted)}.segmented .selected{background:#303f33;color:var(--accent)}.canvas-wrap{position:relative;background:#0d131b;height:clamp(320px,53vh,670px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;touch-action:none}canvas{width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}.canvas-tags{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;color:#b6c3d1;font-size:10px}.canvas-tags>span{background:#161f2ae6;padding:4px 9px;border:1px solid #2a3543;border-radius:4px}.axis-label{position:absolute;bottom:23px;left:20px;color:#c0d0df;pointer-events:none;font:11px/1.8 Consolas,monospace}.axis-label span{color:#7e94d1}.canvas-hint{position:absolute;bottom:12px;right:16px;font-size:9px;color:#647488;pointer-events:none}.empty-canvas{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:20px}.empty-canvas>span{font-size:64px;color:var(--accent);line-height:1.2}.empty-canvas h2{font-size:21px;margin-top:12px}.empty-canvas p{color:var(--muted);font-size:12px}.empty-canvas button{pointer-events:auto;margin-top:8px;color:var(--accent)}[hidden]{display:none!important}.legend{display:flex;gap:16px;align-items:center;padding:13px 18px;color:var(--muted);font-size:10px;flex-wrap:wrap}.legend>span{display:flex;align-items:center;gap:6px}.legend label{margin-left:auto;display:flex;align-items:center;gap:4px}.legend input{accent-color:var(--accent)}.cut-line{width:16px;height:2px;background:var(--accent)}.rapid-line{width:16px;border-top:1px dashed #7c8797}.tool-dot{width:6px;height:6px;border-radius:50%;background:#fff}.dro{display:grid;grid-template-columns:repeat(5,1fr);margin:0 18px;border:1px solid var(--line);border-radius:7px;background:#10161f}.dro div{padding:9px 10px;border-right:1px solid var(--line);min-width:0}.dro div:last-child{border:0}.dro span{font-size:9px;color:var(--muted);display:block}.dro strong{font:14px Consolas,monospace;display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis}.dro div:first-child strong{color:var(--accent)}.playback{display:flex;gap:10px;align-items:center;padding:17px 18px 5px}.playback button,.playback select{font-size:11px}.play{min-width:90px}.playback input{flex:1;min-width:30px;accent-color:var(--accent)}#percent{font:11px Consolas,monospace;color:var(--muted);min-width:30px}.simulation-note{padding:5px 18px 16px;color:var(--muted);font-size:10px}.code-title{padding:10px 18px;background:#19212c;border-block:1px solid var(--line);color:var(--accent);font:11px Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.code-help{padding:10px 18px;font-size:10px;color:var(--muted)}.code{flex:1;min-height:200px;height:470px;overflow:auto;font:11px/1.9 Consolas,monospace;background:#10161f;padding:10px 0}.code-line{display:flex;gap:12px;width:100%;padding:1px 12px;border:0;border-radius:0;background:transparent;text-align:left;white-space:pre;font:inherit}.code-line .number{min-width:28px;color:#5d6c7e;text-align:right;user-select:none}.code-line .source{color:#b4c7dd}.code-line.current{background:#2a3a2a;border-left:2px solid var(--accent)}.code-line.current .source{color:var(--accent)}.code-line:disabled{opacity:1;cursor:default}.warnings{padding:12px 16px;color:var(--muted);font-size:10px;border-top:1px solid var(--line);max-height:180px;overflow:auto}.warnings summary{cursor:pointer;color:#c3cedb}.warnings div{white-space:pre-line;padding-top:8px}.empty-list{padding:16px 8px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}footer{display:flex;justify-content:space-between;gap:15px;padding:0 26px 20px;color:var(--muted);font-size:10px}footer a{color:var(--accent);margin-left:14px;text-decoration:none}
+.mark-line{width:16px;border-top:2px dashed #ffbc57}.burn-line{width:16px;border-top:2px solid #ff6577}.process-readout{display:flex;flex-wrap:wrap;gap:12px;padding:0 18px 12px;font-size:10px;color:var(--muted)}.process-readout strong{font-family:Consolas,monospace;color:var(--text);margin-left:5px}.process-readout>span:last-child{margin-left:auto}.sequence-controls{display:flex;gap:7px;padding:12px 18px 4px}.sequence-controls select{min-width:0;flex:1;font-size:11px}.sequence-controls button{padding:6px 12px}.process-settings{border-top:1px solid var(--line);padding:12px 18px;color:var(--muted);font-size:11px}.process-settings summary{cursor:pointer;color:var(--text)}.process-settings form{padding-top:14px}.process-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.process-fields label{display:flex;flex-direction:column;gap:5px}.process-fields input{width:100%;min-width:0;background:#0c1118;border:1px solid #303b4b;border-radius:5px;padding:7px;color:var(--text);font:12px Consolas,monospace}.process-settings p{font-size:10px}.process-settings button{font-size:11px}#process-feedback{display:block;margin-top:8px;color:var(--accent)}.code-line[data-process="mark"] .source{color:#ffbc57}.code-line[data-process="burn"] .source{color:#ff8795}.code-line[data-process="rapid"] .source{color:#8393a8}.code-line[data-process="mark"]::before,.code-line[data-process="burn"]::before{content:"";width:3px;flex-shrink:0;background:#ffbc57}.code-line[data-process="burn"]::before{background:#ff6577}
+:root{--mark:#ffbc57;--burn:#ff6577;--rapid:#68778a;--grid:#1c2733;--origin:#3b4f43;--tool:#fff;--tool-halo:#ffffff18;--sequence-bg:#10161feb}
+:root[data-theme="light"]{color-scheme:light;--bg:#edf1f6;--panel:#ffffff;--line:#d5dee8;--muted:#52637a;--text:#182638;--accent:#327323;--mark:#965600;--burn:#c3223f;--rapid:#64748b;--grid:#e0e6ed;--origin:#8caa95;--tool:#142b46;--tool-halo:#142b461c;--sequence-bg:#ffffffed}
+[data-theme="light"] button,[data-theme="light"] select{background:#f1f5f9;border-color:#c6d1de}
+[data-theme="light"] button:hover{background:#e1e9f2}
+[data-theme="light"] .primary{background:#327323;color:#fff;border-color:#327323}
+[data-theme="light"] .primary:hover{background:#265c1a}
+[data-theme="light"] .brand-icon{background:#d9efce;color:#28551e}
+[data-theme="light"] .brand b{border-color:#c6d1de}
+[data-theme="light"] .badge{background:#e7edf5;color:#52637a}
+[data-theme="light"] .dropzone{background:#f1f8ed;border-color:#9cba8c}
+[data-theme="light"] .file.active{background:#edf6e7;border-color:#9fbb90}
+[data-theme="light"] .file-select,[data-theme="light"] .remove,[data-theme="light"] .segmented button,[data-theme="light"] .code-line{background:transparent}
+[data-theme="light"] .file-select:hover,[data-theme="light"] .remove:hover,[data-theme="light"] .code-line:hover{background:#e7edf5}
+[data-theme="light"] .remove:hover{color:#b3203d}
+[data-theme="light"] .privacy,[data-theme="light"] .code-title{background:#edf2f8;color:#38516d}
+[data-theme="light"] .segmented,[data-theme="light"] .dro,[data-theme="light"] .code{background:#f6f8fb}
+[data-theme="light"] .segmented .selected{background:#dcecd3;color:#28551e}
+[data-theme="light"] .canvas-wrap{background:#f8fafc}
+[data-theme="light"] .canvas-tags{color:#425772}
+[data-theme="light"] .canvas-tags>span{background:#ffffffeb;border-color:#d5dee8}
+[data-theme="light"] .axis-label{color:#425772}
+[data-theme="light"] .axis-label span{color:#4d60aa}
+[data-theme="light"] .canvas-hint{color:#52637a}
+[data-theme="light"] .code-line .number{color:#64748b}
+[data-theme="light"] .code-line .source{color:#3b526c}
+[data-theme="light"] .code-line.current{background:#e3efd9}
+[data-theme="light"] .code-line.current .source{color:#28551e}
+[data-theme="light"] .warnings summary{color:#334b65}
+[data-theme="light"] .process-fields input{background:#f8fafc;border-color:#c6d1de}
+.mark-line{border-color:var(--mark)}.burn-line{border-color:var(--burn)}.rapid-line{border-color:var(--rapid)}.tool-dot{background:var(--tool)}
+.code-line[data-process="mark"] .source{color:var(--mark)}.code-line[data-process="burn"] .source{color:var(--burn)}.code-line[data-process="rapid"] .source{color:var(--rapid)}
+.code-line[data-process="mark"]::before{background:var(--mark)}.code-line[data-process="burn"]::before{background:var(--burn)}
+[data-theme="light"] .code-line[data-process="mark"] .source{color:var(--mark)}[data-theme="light"] .code-line[data-process="burn"] .source{color:var(--burn)}[data-theme="light"] .code-line[data-process="rapid"] .source{color:var(--rapid)}
+#theme-toggle{white-space:nowrap}
+@media(max-width:420px){.header-actions{flex-wrap:wrap}.header-actions #theme-toggle{flex-basis:100%}}
+@media(min-width:1600px){.workspace{grid-template-columns:285px minmax(320px,1fr) 330px}}
+@media(max-width:1150px){.workspace{grid-template-columns:230px minmax(320px,1fr)}.code-panel{grid-column:1/-1}.code{height:240px;max-height:300px}.local{display:none}.canvas-wrap{height:430px}}
+@media(max-width:700px){.topbar{padding:15px;flex-wrap:wrap}.brand{font-size:18px}.header-actions{width:100%}.header-actions button{flex:1}.workspace{display:flex;flex-direction:column;padding:12px;gap:12px}.sidebar-bottom{display:none}.files{max-height:180px;min-height:0}.dropzone{margin-bottom:12px;padding:12px}.upload-icon{display:none}.section-heading{padding:12px 16px}.viewer-toolbar{flex-wrap:wrap}.view-actions{width:100%;justify-content:flex-end}.canvas-wrap{height:350px}.canvas-hint{max-width:175px;text-align:right}.legend{gap:10px}.legend label{margin-left:0}.dro{margin:0 10px}.dro div{padding:8px 5px}.dro strong{font-size:11px}.playback{padding-inline:10px;gap:6px}.playback button{padding:8px}.play{min-width:74px}.empty-canvas h2{font-size:17px}footer{flex-direction:column;padding:5px 16px 20px}.code-panel{max-height:440px}}
+
+</style>
+  <style>
+/* SPDX-License-Identifier: MIT
+ * Original Liquid Glass-inspired surfaces. No third-party assets.
+ */
+:root {
+  --glass: rgba(24, 34, 51, .72);
+  --glass-tint: rgba(128, 178, 245, .07);
+  --glass-edge: rgba(213, 233, 255, .18);
+  --glass-shine: rgba(235, 246, 255, .3);
+  --glass-shadow: rgba(0, 5, 18, .3);
+  --control: rgba(191, 215, 255, .07);
+  --control-hover: rgba(191, 215, 255, .14);
+  --inset-surface: rgba(7, 16, 30, .58);
+}
+:root[data-theme="light"] {
+  --glass: rgba(255, 255, 255, .68);
+  --glass-tint: rgba(255, 255, 255, .4);
+  --glass-edge: rgba(255, 255, 255, .86);
+  --glass-shine: rgba(255, 255, 255, .98);
+  --glass-shadow: rgba(63, 91, 135, .14);
+  --control: rgba(255, 255, 255, .5);
+  --control-hover: rgba(255, 255, 255, .85);
+  --inset-surface: rgba(241, 247, 254, .74);
+}
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 4% 5%, #3884cb30, transparent 45%),
+    radial-gradient(ellipse at 95% 18%, #a080e82b, transparent 43%),
+    radial-gradient(ellipse at 40% 95%, #63c9b01a, transparent 48%);
+  background-attachment: fixed;
+}
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse at 4% 5%, #7db9fa55, transparent 45%),
+    radial-gradient(ellipse at 95% 18%, #c1a4f447, transparent 43%),
+    radial-gradient(ellipse at 40% 95%, #a7ded84d, transparent 48%);
+}
+.topbar, .panel {
+  background: linear-gradient(145deg, var(--glass-tint), transparent 40%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 #ffffff08,
+    0 14px 40px var(--glass-shadow);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+}
+.topbar {
+  margin: 16px 24px 0;
+  min-height: 80px;
+  padding: 16px 22px;
+  border-radius: 26px;
+}
+.workspace { padding-top: 18px; }
+.panel { border-radius: 24px; }
+.brand-icon {
+  border-radius: 15px;
+  background: linear-gradient(145deg, #d3ffc1, #94d574);
+  box-shadow: inset 0 1px 1px #ffffffcc, 0 5px 14px #56a53a26;
+}
+button, select, [data-theme="light"] button, [data-theme="light"] select {
+  background: linear-gradient(175deg, #ffffff09, transparent 65%), var(--control);
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 #ffffff1c, 0 3px 9px #00000008;
+}
+button {
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+button:hover, [data-theme="light"] button:hover {
+  background: var(--control-hover);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 5px 16px var(--glass-shadow);
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+.primary, [data-theme="light"] .primary {
+  background: linear-gradient(170deg, #d2ffb9, #a6ed81);
+  color: #1b3513;
+  border-color: #d3f5bf99;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 4px 16px #88d75b24;
+}
+.primary:hover, [data-theme="light"] .primary:hover {
+  background: linear-gradient(170deg, #e1ffd1, #b8f195);
+}
+[data-theme="light"] .primary {
+  background: linear-gradient(170deg, #4b8b38, #327323);
+  color: #fff;
+}
+[data-theme="light"] .primary:hover { background: linear-gradient(170deg, #5b9c46, #3e7f2e); }
+.dropzone, [data-theme="light"] .dropzone {
+  border: 1px dashed #9acb8680;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #a6ed8110, transparent), var(--control);
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.file { border-radius: 14px; }
+.file.active, [data-theme="light"] .file.active {
+  background: linear-gradient(135deg, #a6ed8122, #a6ed8108);
+  border-color: #9cc98966;
+  box-shadow: inset 0 1px 0 #dfffcb28;
+}
+.file-select, .remove, .code-line,
+[data-theme="light"] .file-select, [data-theme="light"] .remove,
+[data-theme="light"] .code-line {
+  background: transparent;
+  box-shadow: none;
+}
+.file-select { border-radius: 5px; }
+.remove { border-radius: 50%; }
+.code-line, [data-theme="light"] .code-line { border-radius: 0; }
+.badge, .privacy, [data-theme="light"] .badge, [data-theme="light"] .privacy {
+  background: var(--control);
+  color: var(--muted);
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.badge { border-radius: 999px; }
+.segmented, [data-theme="light"] .segmented {
+  background: var(--inset-surface);
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 4px #00000012;
+}
+.segmented button, [data-theme="light"] .segmented button { box-shadow: none; }
+.segmented .selected, [data-theme="light"] .segmented .selected {
+  background: var(--control-hover);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 2px 6px #00000012;
+}
+.canvas-wrap, [data-theme="light"] .canvas-wrap {
+  background: var(--inset-surface);
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  margin: 0 12px;
+  width: calc(100% - 24px);
+  box-shadow: inset 0 1px 10px #00000016;
+}
+.canvas-tags>span, [data-theme="light"] .canvas-tags>span {
+  border-color: var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 #ffffff1c;
+}
+.dro, .code, [data-theme="light"] .dro, [data-theme="light"] .code {
+  background: var(--inset-surface);
+}
+.dro { border-radius: 15px; border-color: var(--glass-edge); box-shadow: inset 0 1px 3px #0000000c; }
+.code-title, [data-theme="light"] .code-title {
+  background: var(--control);
+  color: var(--accent);
+  border-color: var(--glass-edge);
+}
+.code-line.current, [data-theme="light"] .code-line.current {
+  background: #a6ed811f;
+  box-shadow: inset 0 1px 0 #ffffff10;
+}
+.process-fields input, [data-theme="light"] .process-fields input {
+  background: var(--inset-surface);
+  border-color: var(--glass-edge);
+  border-radius: 12px;
+}
+.process-settings, .warnings { border-color: var(--glass-edge); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .panel { background: var(--panel); }
+}
+@media (max-width: 700px) {
+  .topbar { margin: 12px 12px 0; padding: 15px; border-radius: 22px; }
+  .panel { border-radius: 21px; }
+  .workspace { padding-top: 12px; }
+  .canvas-wrap { margin-inline: 8px; width: calc(100% - 16px); border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active:not(:disabled) { transform: none; }
+}
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -59,6 +288,597 @@
       <details class="warnings"><summary id="warning-title">Catatan parser</summary><div id="warnings">Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.</div></details>
     </aside>
   </main>
-  <footer><span><i class="green-dot"></i> <span id="status" role="status">Siap menerima file</span></span><span>Pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. <a href="https://github.com/rullhadi/nc-viewer">Source code ↗</a><a href="LICENSE">MIT License ↗</a></span></footer>
+  <footer><span><i class="green-dot"></i> <span id="status" role="status">Siap menerima file</span></span><span>Pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. <a href="#license">MIT License</a></span></footer>
+  <details id="license" style="margin:0 24px 24px;color:var(--muted);font-size:11px">
+    <summary style="cursor:pointer">MIT License · © 2026 RullLabs</summary>
+    <pre style="white-space:pre-wrap;font:inherit">MIT License
+
+Copyright (c) 2026 RullLabs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+  </details>
+<script data-component="parser">
+/* SPDX-License-Identifier: MIT
+ * Original lightweight G-code toolpath parser. All internal coordinates are mm.
+ */
+(function (root) {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  const DEFAULT_PROCESS_CODES = { markOn: 9, markOff: 10, burnOn: 7, burnOff: 8 };
+  function parseGCode(text, options = {}) {
+    const codes = { ...DEFAULT_PROCESS_CODES, ...options };
+    const codeValues = Object.keys(DEFAULT_PROCESS_CODES).map(key => codes[key]);
+    if (codeValues.some(n => !Number.isInteger(n) || n < 0 || n > 999 || [2, 30, 98, 99].includes(n)) || new Set(codeValues).size !== 4) {
+      throw new Error('Gunakan empat kode M berbeda (0–999), selain M2, M30, M98, dan M99.');
+    }
+    const lines = String(text).split(/\r?\n/);
+    const segments = [], sequences = [], warnings = new Set();
+    let process = 'idle', sequence = null;
+    let pos = [0, 0, 0], motion = 0, absolute = true, arcAbsolute = false;
+    let unit = 1, feed = 300, plane = 17, feedMode = 94, duration = 0, length = 0;
+    const bounds = { min: [0, 0, 0], max: [0, 0, 0] };
+    const supported = new Set([0, 1, 2, 3, 17, 18, 19, 20, 21, 40, 49, 80, 90, 91, 90.1, 91.1, 94]);
+    function add(a, b, line, mode) {
+      if (mode === 0) sequence = null;
+      const len = distance(a, b);
+      if (len < 1e-10) return;
+      if (segments.length >= 250000) throw new Error('Terlalu banyak segmen (maksimum 250.000 per file).');
+      const seconds = len / (mode === 0 ? 3000 : feed) * 60;
+      const kind = mode === 0 ? 'rapid' : process;
+      if (kind === 'rapid' || kind === 'idle') sequence = null;
+      else if (!sequence) {
+        sequence = { id: sequences.length + 1, kind, line, point: [...a], start: duration, end: duration, length: 0 };
+        sequences.push(sequence);
+      }
+      segments.push({ a: [...a], b: [...b], line, mode, kind, sequence: sequence?.id || null, start: duration, end: duration + seconds });
+      if (sequence) { sequence.end = duration + seconds; sequence.length += len; }
+      duration += seconds; length += len;
+      for (let i = 0; i < 3; i++) {
+        bounds.min[i] = Math.min(bounds.min[i], a[i], b[i]);
+        bounds.max[i] = Math.max(bounds.max[i], a[i], b[i]);
+      }
+    }
+    for (let line = 0; line < lines.length; line++) {
+      const clean = lines[line].replace(/\([^)]*\)/g, '').replace(/;.*/, '').toUpperCase().trim();
+      if (!clean || clean === '%' || /^O\d+$/.test(clean)) continue;
+      if (/[#\[\]]/.test(clean)) { warnings.add(`Baris ${line + 1}: makro/ekspresi tidak didukung; parsing dihentikan.`); break; }
+      const tokens = [...clean.matchAll(/([A-Z])\s*([+-]?(?:\d+\.?\d*|\.\d+))/g)];
+      const words = {};
+      const gs = [], ms = [];
+      for (const [, key, value] of tokens) {
+        const n = Number(value);
+        if (!Number.isFinite(n) || Math.abs(n) > 1e9) throw new Error(`Angka di luar batas pada baris ${line + 1}.`);
+        if (key === 'G') gs.push(n); else if (key === 'M') ms.push(n); else words[key] = n;
+      }
+      const unknown = gs.filter(g => !supported.has(g));
+      if (unknown.length) {
+        warnings.add(`Baris ${line + 1}: ${unknown.map(g => 'G' + g).join(', ')} tidak didukung; parsing dihentikan agar koordinat tidak menyesatkan.`);
+        break;
+      }
+      if (ms.some(m => [98, 99].includes(m))) { warnings.add(`Baris ${line + 1}: subprogram tidak didukung; parsing dihentikan.`); break; }
+      // Process commands apply before motion on the same block.
+      // Repeated ON commands explicitly begin a new sequence on the next move.
+      for (const m of ms) {
+        if (m === codes.markOn || m === codes.burnOn) {
+          process = m === codes.markOn ? 'mark' : 'burn'; sequence = null;
+        } else if ((m === codes.markOff && process === 'mark') || (m === codes.burnOff && process === 'burn')) {
+          process = 'idle'; sequence = null;
+        }
+      }
+      for (const g of gs) {
+        if (g >= 0 && g <= 3) motion = g;
+        if (g === 0) sequence = null;
+        if (g === 20) unit = 25.4;
+        if (g === 21) unit = 1;
+        if (g === 90) absolute = true;
+        if (g === 91) absolute = false;
+        if (g === 90.1) arcAbsolute = true;
+        if (g === 91.1) arcAbsolute = false;
+        if ([17, 18, 19].includes(g)) plane = g;
+        if (g === 94) feedMode = g;
+      }
+      if (words.F !== undefined) {
+        if (words.F <= 0) { warnings.add(`Baris ${line + 1}: feed harus positif; parsing dihentikan.`); break; }
+        feed = words.F * unit;
+      }
+      if (gs.includes(80)) {
+        motion = null;
+        if (ms.some(m => m === 2 || m === 30)) break;
+        continue;
+      }
+      const hasAxis = ['X', 'Y', 'Z'].some(k => words[k] !== undefined);
+      const hasArc = (motion === 2 || motion === 3) && ['I', 'J', 'R'].some(k => words[k] !== undefined);
+      if (motion !== null && (hasAxis || hasArc)) {
+        const end = ['X', 'Y', 'Z'].map((k, i) => words[k] === undefined ? pos[i] : words[k] * unit + (absolute ? 0 : pos[i]));
+        if (motion <= 1) add(pos, end, line, motion);
+        else {
+          if (plane !== 17) { warnings.add(`Baris ${line + 1}: busur G${plane} belum didukung; parsing dihentikan.`); break; }
+          let center;
+          const cw = motion === 2;
+          function sweepFor(c) {
+            const start = Math.atan2(pos[1] - c[1], pos[0] - c[0]);
+            const finish = Math.atan2(end[1] - c[1], end[0] - c[0]);
+            let sweep = cw ? -((start - finish + TAU) % TAU) : (finish - start + TAU) % TAU;
+            if (Math.abs(sweep) < 1e-10) sweep = cw ? -TAU : TAU;
+            return { start, sweep };
+          }
+          if (words.R !== undefined) {
+            const r = Math.abs(words.R * unit), dx = end[0] - pos[0], dy = end[1] - pos[1], chord = Math.hypot(dx, dy);
+            if (chord < 1e-9 || chord > 2 * r + 1e-7) { warnings.add(`Baris ${line + 1}: radius busur tidak valid; parsing dihentikan.`); break; }
+            const h = Math.sqrt(Math.max(0, r * r - chord * chord / 4));
+            const mid = [(pos[0] + end[0]) / 2, (pos[1] + end[1]) / 2];
+            const candidates = [1, -1].map(sign => [mid[0] - sign * dy / chord * h, mid[1] + sign * dx / chord * h]);
+            center = candidates.find(c => words.R >= 0 ? Math.abs(sweepFor(c).sweep) <= Math.PI + 1e-8 : Math.abs(sweepFor(c).sweep) >= Math.PI - 1e-8);
+          } else if (words.I !== undefined || words.J !== undefined) {
+            center = [0, 1].map((i) => {
+              const v = words[i === 0 ? 'I' : 'J'];
+              return v === undefined ? pos[i] : v * unit + (arcAbsolute ? 0 : pos[i]);
+            });
+          }
+          if (!center) { warnings.add(`Baris ${line + 1}: pusat busur tidak ditemukan; parsing dihentikan.`); break; }
+          const r = Math.hypot(pos[0] - center[0], pos[1] - center[1]);
+          const endR = Math.hypot(end[0] - center[0], end[1] - center[1]);
+          if (r < 1e-9 || Math.abs(r - endR) > Math.max(.05, r * .001)) { warnings.add(`Baris ${line + 1}: radius awal/akhir busur tidak cocok; parsing dihentikan.`); break; }
+          const { start, sweep } = sweepFor(center);
+          const steps = Math.min(4096, Math.max(8, Math.ceil(Math.abs(sweep) / (Math.PI / 90)), Math.ceil(r * Math.abs(sweep) / 2)));
+          let prev = pos;
+          for (let j = 1; j <= steps; j++) {
+            const t = j / steps, angle = start + sweep * t;
+            const next = j === steps ? end : [center[0] + r * Math.cos(angle), center[1] + r * Math.sin(angle), pos[2] + (end[2] - pos[2]) * t];
+            add(prev, next, line, motion); prev = next;
+          }
+        }
+        pos = end;
+      }
+      if (ms.some(m => m === 2 || m === 30)) break;
+    }
+    if (!segments.length) warnings.add('Tidak ditemukan gerakan yang dapat ditampilkan.');
+    if (segments.some(s => s.kind === 'idle')) warnings.add('Ada gerakan feed tanpa status mark/burn. Periksa pengaturan kode M; gerakan ini tidak diberi nomor sequence.');
+    warnings.add(`Klasifikasi memakai marking M${codes.markOn}/M${codes.markOff} dan burning M${codes.burnOn}/M${codes.burnOff}; pastikan sesuai controller. Kompensasi tool, offset mesin, dan pengikisan material tidak disimulasikan.`);
+    return { lines, segments, sequences, bounds, length, duration, warnings: [...warnings], feedMode };
+  }
+  root.NCParser = { parseGCode, DEFAULT_PROCESS_CODES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { parseGCode, DEFAULT_PROCESS_CODES };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script data-component="app">
+/* SPDX-License-Identifier: MIT */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const colors = ['#a6ed81', '#72c9ef', '#e9af74', '#c49df3', '#f28cad', '#63ded0'];
+  const lightColors = ['#327323', '#086c9b', '#a45b15', '#7650b5', '#ac3a67', '#087c70'];
+  const processColors = { mark: '#ffbc57', burn: '#ff6577', rapid: '#68778a' };
+  let canvasColors = {};
+  const fileColor = file => document.documentElement.dataset.theme === 'light'
+    ? lightColors[colors.indexOf(file.color)] : file.color;
+  const processNames = { mark: 'MARK', burn: 'BURN', rapid: 'RAPID', idle: 'TANPA STATUS' };
+  let processCodes = { ...NCParser.DEFAULT_PROCESS_CODES };
+  const files = [];
+  let nextId = 1, activeId = null, view = 'xy', playing = false, elapsed = 0, lastTime = 0;
+  let width = 1, height = 1, scale = 1, offset = [0, 0], drag = null, highlighted = null;
+  let segmentsEndByLine = new Map(), currentSegment = null, animationId = null;
+  const active = () => files.find(f => f.id === activeId);
+  const format = n => n.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  const project = p => view === 'xy' ? [p[0], -p[1]] : [(p[0] - p[1]) * .8660254, (p[0] + p[1]) * .5 - p[2]];
+  const screen = p => { const q = project(p); return [q[0] * scale + offset[0], q[1] * scale + offset[1]]; };
+  function applyTheme(theme, persist = false) {
+    document.documentElement.dataset.theme = theme;
+    if (persist) {
+      document.documentElement.dataset.themeSource = 'manual';
+      try { localStorage.setItem('nc-viewer-theme', theme); } catch (_) { /* Keep working without storage. */ }
+    }
+    const styles = getComputedStyle(document.documentElement);
+    for (const kind of ['mark', 'burn', 'rapid']) processColors[kind] = styles.getPropertyValue('--' + kind).trim();
+    for (const key of ['grid', 'origin', 'tool', 'tool-halo', 'sequence-bg']) canvasColors[key] = styles.getPropertyValue('--' + key).trim();
+    const light = theme === 'light';
+    $('theme-toggle').textContent = light ? '☾ Dark mode' : '☀ Light mode';
+    $('theme-toggle').setAttribute('aria-label', light ? 'Ganti ke mode gelap' : 'Ganti ke mode terang');
+    $('theme-toggle').title = light ? 'Tema saat ini: terang' : 'Tema saat ini: gelap';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#edf1f6' : '#0c1017';
+    renderFiles(); updatePosition(); draw();
+  }
+  function status(message) { $('status').textContent = message; }
+  function pause() {
+    playing = false;
+    if (animationId !== null) cancelAnimationFrame(animationId);
+    animationId = null; $('play').textContent = '▶ Mulai';
+  }
+  function seek(seconds) {
+    elapsed = Math.max(0, Math.min(seconds, active()?.data.duration || 0));
+    updatePosition(); draw();
+  }
+  function reset() { pause(); seek(0); }
+  function selectFile(id) {
+    if (id === activeId) return;
+    activeId = id; reset(); renderFiles(); renderCode(); updateStats(); updatePosition(); draw();
+  }
+  function renderFiles() {
+    $('files').replaceChildren();
+    $('count').textContent = `${files.length} file`;
+    if (!files.length) {
+      const empty = document.createElement('p'); empty.className = 'empty-list';
+      empty.textContent = 'Belum ada file. Tambahkan program atau muat contoh.'; $('files').append(empty);
+    }
+    for (const file of files) {
+      const row = document.createElement('div'); row.className = 'file' + (file.id === activeId ? ' active' : '');
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = file.visible;
+      checkbox.setAttribute('aria-label', `Tampilkan ${file.name}`);
+      checkbox.onchange = () => { file.visible = checkbox.checked; draw(); };
+      const color = document.createElement('span'); color.className = 'file-color'; color.style.background = fileColor(file);
+      const button = document.createElement('button'); button.className = 'file-select'; button.title = file.name;
+      button.setAttribute('aria-pressed', String(file.id === activeId));
+      const name = document.createElement('strong'); name.textContent = file.name;
+      const meta = document.createElement('small'); meta.textContent = `${format(file.data.lines.length)} baris · ${format(file.data.length)} mm`;
+      button.append(name, meta); button.onclick = () => selectFile(file.id);
+      const remove = document.createElement('button'); remove.className = 'remove'; remove.textContent = '×';
+      remove.setAttribute('aria-label', `Hapus ${file.name}`);
+      remove.onclick = () => {
+        const index = files.indexOf(file); files.splice(index, 1);
+        if (file.id === activeId) {
+          activeId = files[Math.min(index, files.length - 1)]?.id ?? null;
+          reset(); renderCode(); updateStats(); updatePosition();
+        }
+        renderFiles(); fit();
+      };
+      row.append(checkbox, color, button, remove); $('files').append(row);
+    }
+    $('empty').hidden = files.length > 0;
+  }
+  function updateStats() {
+    const file = active(), data = file?.data;
+    $('stat-lines').textContent = data ? format(data.lines.length) : '—';
+    $('stat-length').textContent = data ? `${format(data.length)} mm` : '—';
+    $('stat-size').textContent = data ? data.bounds.max.map((n, i) => format(n - data.bounds.min[i])).join(' / ') + ' mm' : '—';
+    $('stat-time').textContent = data ? `${format(data.duration / 60)} menit` : '—';
+    $('play').disabled = $('progress').disabled = !data?.segments.length;
+    $('code-title').textContent = file?.name || 'Tidak ada file aktif';
+    $('warning-title').textContent = `Catatan parser${data ? ` (${data.warnings.length})` : ''}`;
+    $('warnings').textContent = data?.warnings.join('\n\n') || 'Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.';
+    renderSequences();
+  }
+  function renderSequences() {
+    const sequences = active()?.data.sequences || [], select = $('sequence-select');
+    select.replaceChildren();
+    const placeholder = document.createElement('option'); placeholder.value = '';
+    placeholder.textContent = sequences.length ? 'Pilih sequence…' : 'Belum ada sequence mark/burn';
+    select.append(placeholder);
+    for (const seq of sequences) {
+      const option = document.createElement('option'); option.value = seq.id;
+      option.textContent = `#${seq.id} · baris ${seq.line + 1} · ${format(seq.length)} mm`;
+      select.append(option);
+    }
+    select.disabled = !sequences.length;
+    $('previous-sequence').disabled = $('next-sequence').disabled = !sequences.length;
+    $('sequence-summary').textContent = `${sequences.filter(s => s.kind === 'mark').length} mark · ${sequences.filter(s => s.kind === 'burn').length} burn`;
+  }
+  function renderCode() {
+    highlighted = null; segmentsEndByLine = new Map(); $('code').replaceChildren();
+    const data = active()?.data;
+    if (!data) { const p = document.createElement('p'); p.className = 'empty-list'; p.textContent = 'Kode program akan tampil di sini.'; $('code').append(p); return; }
+    const lineProcesses = new Map();
+    data.segments.forEach(s => { segmentsEndByLine.set(s.line, s.end); lineProcesses.set(s.line, s); });
+    // Keep the DOM bounded; full parsing is unaffected.
+    const maxLines = Math.min(data.lines.length, 8000), fragment = document.createDocumentFragment();
+    for (let i = 0; i < maxLines; i++) {
+      const row = document.createElement('button'); row.className = 'code-line'; row.dataset.line = i;
+      const number = document.createElement('span'); number.className = 'number'; number.textContent = i + 1;
+      const source = document.createElement('span'); source.className = 'source'; source.textContent = data.lines[i] || ' ';
+      const segment = lineProcesses.get(i);
+      if (segment) {
+        row.dataset.process = segment.kind;
+        row.title = `${processNames[segment.kind]}${segment.sequence ? ` · sequence #${segment.sequence}` : ''}`;
+      }
+      row.append(number, source); row.disabled = !segmentsEndByLine.has(i);
+      row.onclick = () => { pause(); seek(segmentsEndByLine.get(i)); };
+      fragment.append(row);
+    }
+    if (data.lines.length > maxLines) {
+      const note = document.createElement('p'); note.className = 'empty-list';
+      note.textContent = 'Panel kode dibatasi 8.000 baris. Seluruh gerakan tetap diproses.'; fragment.append(note);
+    }
+    $('code').append(fragment); $('code').scrollTop = 0;
+  }
+  function updatePosition() {
+    const data = active()?.data;
+    const segs = data?.segments || [];
+    let pos = segs[0]?.a || [0, 0, 0];
+    currentSegment = null;
+    if (segs.length) {
+      let low = 0, high = segs.length - 1;
+      while (low < high) { const mid = (low + high) >> 1; if (segs[mid].end <= elapsed) low = mid + 1; else high = mid; }
+      currentSegment = segs[low];
+      const t = Math.max(0, Math.min(1, (elapsed - currentSegment.start) / (currentSegment.end - currentSegment.start)));
+      pos = currentSegment.a.map((v, i) => v + (currentSegment.b[i] - v) * t);
+    }
+    ['x', 'y', 'z'].forEach((key, i) => { $('dro-' + key).textContent = pos[i].toFixed(3); });
+    $('dro-mode').textContent = currentSegment ? 'G' + currentSegment.mode : '—';
+    $('dro-line').textContent = currentSegment ? currentSegment.line + 1 : '—';
+    $('dro-process').textContent = currentSegment ? processNames[currentSegment.kind] : '—';
+    $('dro-process').style.color = processColors[currentSegment?.kind] || '';
+    $('dro-sequence').textContent = currentSegment?.sequence ? `#${currentSegment.sequence}` : '—';
+    $('sequence-select').value = currentSegment?.sequence || '';
+    const ratio = data?.duration ? elapsed / data.duration : 0;
+    $('progress').value = Math.round(ratio * 1000); $('percent').textContent = Math.round(ratio * 100) + '%';
+    const next = currentSegment ? $('code').querySelector(`[data-line="${currentSegment.line}"]`) : null;
+    if (next !== highlighted) {
+      highlighted?.classList.remove('current'); next?.classList.add('current'); highlighted = next;
+      if (next) {
+        const top = next.offsetTop - $('code').offsetTop;
+        if (top < $('code').scrollTop || top + next.offsetHeight > $('code').scrollTop + $('code').clientHeight) {
+          $('code').scrollTop = Math.max(0, top - $('code').clientHeight / 2);
+        }
+      }
+    }
+    return pos;
+  }
+  function fit() {
+    const visible = files.filter(f => f.visible);
+    let min = [Infinity, Infinity], max = [-Infinity, -Infinity];
+    visible.forEach(f => {
+      const b = f.data.bounds;
+      for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) {
+        const q = project([x, y, z]);
+        min = min.map((v, i) => Math.min(v, q[i])); max = max.map((v, i) => Math.max(v, q[i]));
+      }
+    });
+    if (!visible.length) { min = [0, -100]; max = [140, 0]; }
+    scale = Math.max(.000001, Math.min((width - 100) / Math.max(max[0] - min[0], 1), (height - 110) / Math.max(max[1] - min[1], 1)));
+    offset = [width / 2 - (min[0] + max[0]) * scale / 2, height / 2 - (min[1] + max[1]) * scale / 2];
+    draw();
+  }
+  function grid() {
+    const step = Math.pow(10, Math.floor(Math.log10(65 / scale)));
+    const spacing = step * scale * (step * scale < 25 ? 5 : 1);
+    ctx.strokeStyle = canvasColors.grid; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = ((offset[0] % spacing) + spacing) % spacing; x < width; x += spacing) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+    for (let y = ((offset[1] % spacing) + spacing) % spacing; y < height; y += spacing) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+    ctx.stroke();
+    const origin = screen([0, 0, 0]);
+    ctx.strokeStyle = canvasColors.origin; ctx.beginPath(); ctx.moveTo(origin[0] - 8, origin[1]); ctx.lineTo(origin[0] + 8, origin[1]); ctx.moveTo(origin[0], origin[1] - 8); ctx.lineTo(origin[0], origin[1] + 8); ctx.stroke();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, width, height); grid();
+    const rapid = $('rapid').checked, file = active();
+    for (const f of files) {
+      if (!f.visible) continue;
+      // Batch paths to avoid one canvas stroke per segment on large programs.
+      for (const kind of ['rapid', 'idle', 'mark', 'burn']) {
+        if (kind === 'rapid' && !rapid) continue;
+        ctx.beginPath(); ctx.setLineDash(kind === 'rapid' ? [4, 5] : kind === 'mark' ? [6, 3] : []);
+        ctx.strokeStyle = processColors[kind] || fileColor(f);
+        ctx.globalAlpha = f.id === activeId ? .82 : .43; ctx.lineWidth = kind === 'rapid' ? 1 : 1.5;
+        for (const s of f.data.segments) {
+          if (s.kind !== kind) continue;
+          const a = screen(s.a), b = screen(s.b); ctx.moveTo(...a); ctx.lineTo(...b);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    if (file?.visible && file.data.segments.length) {
+      for (const kind of ['rapid', 'idle', 'mark', 'burn']) {
+        if (kind === 'rapid' && !rapid) continue;
+        ctx.beginPath(); ctx.lineWidth = 2.4; ctx.strokeStyle = processColors[kind] || fileColor(file);
+        ctx.setLineDash(kind === 'rapid' ? [4, 5] : kind === 'mark' ? [6, 3] : []);
+        for (const s of file.data.segments) {
+          if (s.start >= elapsed) break;
+          if (s.kind !== kind) continue;
+          const t = Math.min(1, (elapsed - s.start) / (s.end - s.start));
+          const b = s.a.map((v, i) => v + (s.b[i] - v) * t);
+          ctx.moveTo(...screen(s.a)); ctx.lineTo(...screen(b));
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      const s = currentSegment || file.data.segments[0];
+      const t = Math.max(0, Math.min(1, (elapsed - s.start) / (s.end - s.start)));
+      const p = screen(s.a.map((v, i) => v + (s.b[i] - v) * t));
+      ctx.beginPath(); ctx.arc(...p, 11, 0, Math.PI * 2); ctx.fillStyle = canvasColors['tool-halo']; ctx.fill();
+      ctx.beginPath(); ctx.arc(...p, 4, 0, Math.PI * 2); ctx.fillStyle = canvasColors.tool; ctx.fill();
+    }
+    if (file?.visible && $('show-sequences').checked) {
+      ctx.font = 'bold 11px Consolas, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (const seq of file.data.sequences) {
+        const [x, y] = screen(seq.point);
+        if (x < -50 || y < -30 || x > width || y > height) continue;
+        const label = String(seq.id), labelWidth = ctx.measureText(label).width + 10;
+        ctx.fillStyle = canvasColors['sequence-bg']; ctx.fillRect(x + 5, y - 23, labelWidth, 18);
+        ctx.strokeStyle = processColors[seq.kind]; ctx.lineWidth = currentSegment?.sequence === seq.id ? 2 : 1;
+        ctx.strokeRect(x + 5, y - 23, labelWidth, 18);
+        ctx.fillStyle = processColors[seq.kind]; ctx.fillText(label, x + 10, y - 14);
+      }
+    }
+    const visibleCount = files.filter(f => f.visible).length;
+    $('scene-label').textContent = files.length ? `${visibleCount} file terlihat · ${file?.name || 'Tanpa file aktif'}` : 'Workspace kosong';
+  }
+  function addProgram(name, text) {
+    if (files.length >= 20) throw new Error('Maksimum 20 file dalam satu workspace.');
+    if (text.includes('\0')) throw new Error('File biner tidak didukung. Gunakan file teks G-code.');
+    const data = NCParser.parseGCode(text, processCodes);
+    const file = { id: nextId++, name, data, visible: true, color: colors[files.length % colors.length] };
+    files.push(file); return file;
+  }
+  async function loadFiles(input) {
+    const errors = [], loaded = [];
+    for (const file of input) {
+      try {
+        if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran maksimum 5 MB per file.');
+        loaded.push(addProgram(file.name, await file.text()));
+      } catch (error) { errors.push(`${file.name}: ${error.message}`); }
+    }
+    if (loaded.length) {
+      activeId = loaded[0].id; reset(); renderFiles(); renderCode(); updateStats(); updatePosition(); fit();
+    }
+    const message = `${loaded.length} file dimuat${errors.length ? '. ' + errors.join(' | ') : '. Periksa catatan parser sebelum memakai hasil.'}`;
+    status(message);
+    if (errors.length) alert(errors.join('\n'));
+  }
+  function demo() {
+    try {
+      const first = addProgram('01-pocket.nc', `(CONTOH POCKET - mm)
+G21 G17 G90 G94
+G0 X10 Y10 Z5
+M07 (BURN ON - default dialect)
+G1 Z-3 F200
+G1 X90 Y10 F650
+G1 X90 Y65
+G1 X10 Y65
+G1 X10 Y10
+M08
+G0 Z5
+G0 X20 Y20
+M09 (MARK ON - default dialect)
+G1 Z-3 F200
+G1 X80 Y20 F650
+G1 X80 Y55
+G1 X20 Y55
+G1 X20 Y20
+M10
+G0 Z5
+M5
+M30`);
+      addProgram('02-circular.nc', `(CONTOH BUSUR DAN HELIX)
+G21 G17 G90 G94
+G0 X145 Y35 Z5
+M07 (BURN ON - default dialect)
+G1 Z-2 F200
+G3 X115 Y35 I-15 J0 F500
+G3 X145 Y35 I15 J0
+G3 X145 Y35 Z-5 I-15 J0
+M08
+G0 Z8
+M5
+M30`);
+      activeId = first.id; reset(); renderFiles(); renderCode(); updateStats(); updatePosition(); fit();
+      status('Dua contoh dimuat (kode default M09/M10 mark, M07/M08 burn). Periksa pengaturan jika warna tidak sesuai.');
+    } catch (error) { status(error.message); }
+  }
+  $('upload').onclick = $('dropzone').onclick = () => $('file-input').click();
+  $('file-input').onchange = async event => { await loadFiles([...event.target.files]); event.target.value = ''; };
+  $('demo').onclick = $('empty-demo').onclick = demo;
+  $('theme-toggle').onclick = () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
+  const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+  systemTheme.addEventListener('change', event => {
+    if (document.documentElement.dataset.themeSource === 'system') applyTheme(event.matches ? 'light' : 'dark');
+  });
+  document.addEventListener('dragover', event => { event.preventDefault(); $('dropzone').classList.add('dragging'); });
+  document.addEventListener('dragleave', event => { if (!event.relatedTarget) $('dropzone').classList.remove('dragging'); });
+  document.addEventListener('drop', event => {
+    event.preventDefault(); $('dropzone').classList.remove('dragging');
+    if (event.dataTransfer.files.length) loadFiles([...event.dataTransfer.files]);
+  });
+  $('play').onclick = () => {
+    if (playing) { pause(); return; }
+    if (!active()?.data.duration) return;
+    if (elapsed >= active().data.duration) seek(0);
+    playing = true; lastTime = performance.now(); $('play').textContent = 'Ⅱ Jeda'; animationId = requestAnimationFrame(tick);
+  };
+  function tick(now) {
+    if (!playing) return;
+    const data = active()?.data;
+    if (!data) { pause(); return; }
+    elapsed = Math.min(data.duration, elapsed + Math.min((now - lastTime) / 1000, .1) * Number($('speed').value));
+    lastTime = now; updatePosition(); draw();
+    if (elapsed >= data.duration) { pause(); status('Simulasi selesai.'); } else animationId = requestAnimationFrame(tick);
+  }
+  $('reset').onclick = reset;
+  $('show-sequences').onchange = draw;
+  $('sequence-select').onchange = () => {
+    const seq = active()?.data.sequences.find(s => s.id === Number($('sequence-select').value));
+    if (seq) { pause(); seek(seq.start); }
+  };
+  function stepSequence(direction) {
+    const sequences = active()?.data.sequences || [];
+    const index = sequences.findIndex(s => s.id === currentSegment?.sequence);
+    const seq = index >= 0 ? sequences[index + direction] : direction > 0
+      ? sequences.find(s => s.start >= elapsed)
+      : [...sequences].reverse().find(s => s.start < elapsed);
+    if (seq) { pause(); seek(seq.start); }
+  }
+  $('previous-sequence').onclick = () => stepSequence(-1);
+  $('next-sequence').onclick = () => stepSequence(1);
+  $('process-form').onsubmit = event => {
+    event.preventDefault();
+    try {
+      const codes = {};
+      for (const [key, id] of [['markOn', 'mark-on'], ['markOff', 'mark-off'], ['burnOn', 'burn-on'], ['burnOff', 'burn-off']]) {
+        const value = $(id).value.trim();
+        if (!/^M?\d{1,3}$/i.test(value)) throw new Error('Format kode harus berupa M diikuti 1–3 digit, misalnya M09.');
+        codes[key] = Number(value.replace(/^M/i, ''));
+      }
+      // Validate even with no files, and only commit after all programs parse.
+      NCParser.parseGCode('', codes);
+      const parsed = files.map(f => NCParser.parseGCode(f.data.lines.join('\n'), codes));
+      pause(); processCodes = codes; files.forEach((f, i) => { f.data = parsed[i]; });
+      elapsed = 0; renderFiles(); renderCode(); updateStats(); updatePosition(); draw();
+      $('process-feedback').textContent = 'Diterapkan ke semua file.';
+      status('Klasifikasi mark/burn dan sequence diproses ulang. Isi G-code tidak berubah.');
+    } catch (error) { $('process-feedback').textContent = error.message; status(error.message); }
+  };
+  $('progress').oninput = () => { pause(); seek(Number($('progress').value) / 1000 * (active()?.data.duration || 0)); };
+  $('rapid').onchange = draw; $('fit').onclick = fit;
+  document.querySelectorAll('[data-view]').forEach(button => {
+    button.onclick = () => {
+      view = button.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('selected', b === button));
+      $('view-label').textContent = view === 'xy' ? '/ XY' : '/ 3D Isometrik'; fit();
+    };
+  });
+  function zoom(factor, x = width / 2, y = height / 2) {
+    const next = Math.max(.000001, Math.min(10000, scale * factor));
+    const ratio = next / scale;
+    offset = [x - (x - offset[0]) * ratio, y - (y - offset[1]) * ratio]; scale = next; draw();
+  }
+  $('zoom-in').onclick = () => zoom(1.25); $('zoom-out').onclick = () => zoom(.8);
+  canvas.addEventListener('wheel', event => {
+    event.preventDefault(); const rect = canvas.getBoundingClientRect();
+    zoom(Math.exp(-event.deltaY * .001), event.clientX - rect.left, event.clientY - rect.top);
+  }, { passive: false });
+  canvas.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY }; canvas.setPointerCapture(event.pointerId);
+  };
+  canvas.onpointermove = event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    offset[0] += event.clientX - drag.x; offset[1] += event.clientY - drag.y;
+    drag.x = event.clientX; drag.y = event.clientY; draw();
+  };
+  canvas.onpointerup = canvas.onpointercancel = () => { drag = null; };
+  canvas.ondblclick = fit;
+  const resize = new ResizeObserver(() => {
+    const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const oldWidth = width, oldHeight = height;
+    width = Math.max(1, rect.width); height = Math.max(1, rect.height);
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (oldWidth === 1) fit();
+    else { offset[0] += (width - oldWidth) / 2; offset[1] += (height - oldHeight) / 2; draw(); }
+  });
+  resize.observe($('canvas-wrap'));
+  updateStats(); applyTheme(document.documentElement.dataset.theme);
+})();
+
+</script>
 </body>
 </html>
