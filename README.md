@@ -15,6 +15,32 @@ sebagai lisensi distribusi; keduanya bukan dependensi runtime.
 Teks lengkap lisensi juga tertanam dalam HTML sehingga tetap ikut jika
 hanya file HTML yang disalin.
 
+## SEO dan pengindeksan
+
+`index.html` menyertakan judul/deskripsi, canonical, robots meta,
+Open Graph, Twitter Card, structured data WebApplication, dan konten
+penjelasan yang tersedia langsung dalam HTML tanpa menunggu JavaScript.
+Web tetap satu file; tidak memerlukan plugin atau layanan SEO.
+
+URL utama ditetapkan ke **https://ncviewer.rulllabs.my.id/**.
+Jika domain berubah, perbarui canonical, `og:url`, dan URL/ID pada JSON-LD.
+
+Setelah mengganti versi live:
+
+1. Pastikan halaman publik memakai HTTPS dan mengembalikan HTTP 200,
+   tanpa login, challenge untuk crawler, atau header `X-Robots-Tag: noindex`.
+2. Pastikan konfigurasi `robots.txt` hosting tidak memblokir Googlebot
+   atau seluruh situs dengan `Disallow: /`. Meta robots tidak dapat
+   membatalkan pemblokiran crawling pada server.
+3. Verifikasi domain di Google Search Console, periksa URL utama melalui
+   **URL Inspection**, lalu pilih **Request Indexing**.
+4. Arahkan varian `/index.html` dan HTTP ke URL HTTPS utama menggunakan
+   redirect permanen dari hosting jika tersedia.
+
+Canonical dan izin indexing bukan jaminan masuk hasil pencarian atau
+peringkat tertentu. File lokal dan repository GitHub saja tidak menggantikan
+publikasi halaman pada domain utama. Sitemap opsional untuk situs satu halaman.
+
 ## Penggunaan
 
 1. Klik **Tambah file** atau drag-and-drop beberapa file teks G-code.

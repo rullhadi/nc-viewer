@@ -4,7 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10151d">
-  <title>RullLabs · NC Viewer</title>
+  <title>NC Viewer Online — Simulasi G-code CNC | RullLabs</title>
+  <meta name="description" content="NC Viewer online untuk simulasi G-code CNC, membuka beberapa file NC, melihat sequence pemotongan, serta membedakan jalur marking dan burning di browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ncviewer.rulllabs.my.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="RullLabs NC Viewer">
+  <meta property="og:title" content="NC Viewer Online — Simulasi G-code CNC">
+  <meta property="og:description" content="Pratinjau toolpath CNC, multi-file NC, sequence pemotongan, marking dan burning. File diproses lokal di browser.">
+  <meta property="og:url" content="https://ncviewer.rulllabs.my.id/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NC Viewer Online — Simulasi G-code CNC">
+  <meta name="twitter:description" content="Lihat simulasi jalur CNC, bandingkan beberapa file NC, dan periksa sequence marking serta burning langsung di browser.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://ncviewer.rulllabs.my.id/#application",
+    "name": "RullLabs NC Viewer",
+    "url": "https://ncviewer.rulllabs.my.id/",
+    "description": "NC Viewer online untuk pratinjau toolpath G-code CNC, multi-file, sequence pemotongan, marking dan burning.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and Canvas support.",
+    "inLanguage": "id",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/license/mit/",
+    "featureList": [
+      "Pratinjau toolpath XY dan isometrik",
+      "Membuka beberapa file G-code CNC",
+      "Sequence pemotongan bernomor",
+      "Warna jalur marking dan burning",
+      "Simulasi dengan kontrol playback",
+      "Pemrosesan file lokal di browser"
+    ]
+  }
+  </script>
   <script data-component="theme">
 /* SPDX-License-Identifier: MIT */
 // Run before the stylesheet to avoid a flash of the wrong theme.
@@ -18,6 +54,15 @@
 })();
 
 </script>
+  <style>
+  .about-viewer{max-width:1952px;margin:0 24px 22px;padding:20px 24px}
+  .about-viewer h2{font-size:17px;margin-bottom:8px}
+  .about-viewer p{color:var(--muted);max-width:100ch}
+  .about-viewer h3{margin-top:16px}
+  .about-viewer ol{color:var(--muted);padding-left:20px}
+  @media(min-width:2000px){.about-viewer{margin-inline:auto}}
+  @media(max-width:700px){.about-viewer{margin-inline:12px;padding:18px}}
+  </style>
   <style>
 /* SPDX-License-Identifier: MIT */
 :root{color-scheme:dark;--bg:#0c1017;--panel:#131922;--line:#252e3b;--muted:#8693a6;--text:#e9eef5;--accent:#a6ed81}
@@ -260,7 +305,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
       </div>
     </aside>
     <section class="viewer panel">
-      <div class="viewer-toolbar"><div><span class="eyebrow">TOOLPATH PREVIEW</span><h1>Simulasi CNC <span id="view-label">/ XY</span></h1></div><div class="view-actions"><div class="segmented"><button class="selected" data-view="xy">XY</button><button data-view="iso">3D Iso</button></div><button id="zoom-out" aria-label="Perkecil">−</button><button id="zoom-in" aria-label="Perbesar">＋</button><button id="fit">⊡ Fit</button></div></div>
+      <div class="viewer-toolbar"><div><span class="eyebrow">SIMULASI G-CODE CNC</span><h1>NC Viewer <span id="view-label">/ XY</span></h1></div><div class="view-actions"><div class="segmented"><button class="selected" data-view="xy">XY</button><button data-view="iso">3D Iso</button></div><button id="zoom-out" aria-label="Perkecil">−</button><button id="zoom-in" aria-label="Perbesar">＋</button><button id="fit">⊡ Fit</button></div></div>
       <div class="canvas-wrap" id="canvas-wrap">
         <canvas id="canvas" aria-label="Pratinjau jalur CNC, seret untuk pan dan scroll untuk zoom"></canvas>
         <div class="canvas-tags"><span><i class="green-dot"></i> <span id="scene-label">Workspace kosong</span></span><span>mm</span></div>
@@ -288,6 +333,18 @@ button:active:not(:disabled) { transform: translateY(1px); }
       <details class="warnings"><summary id="warning-title">Catatan parser</summary><div id="warnings">Mendukung G0–G3, G17, G20/G21, G90/G91, G90.1/G91.1, dan feed G94. Busur ditampilkan pada bidang XY.</div></details>
     </aside>
   </main>
+  <section class="about-viewer panel" aria-labelledby="about-heading">
+    <h2 id="about-heading">NC Viewer online untuk simulasi G-code CNC</h2>
+    <p>RullLabs NC Viewer membantu melihat jalur gerak tool CNC dari file .nc, .tap, .gcode, .cnc, .txt, dan .eia. Tampilkan beberapa program sekaligus dalam tampilan XY atau isometrik, periksa nomor sequence pemotongan, lalu jalankan simulasi dengan kecepatan yang dapat diatur. File diproses lokal di browser, tanpa diunggah ke server.</p>
+    <h3>Cara membuka dan melihat file NC</h3>
+    <ol>
+      <li>Pilih <strong>Tambah file</strong> atau tarik beberapa file G-code ke workspace.</li>
+      <li>Pilih file aktif dan sesuaikan kode M untuk membedakan jalur marking dan burning sesuai controller mesin.</li>
+      <li>Tekan <strong>Mulai</strong> untuk simulasi, atau pilih nomor sequence untuk melompat ke awal jalur.</li>
+    </ol>
+    <p>Viewer mendukung gerakan G0/G1, busur XY G2/G3, koordinat absolut/incremental G90/G91, serta unit mm/inch G21/G20. Ini adalah pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. Selalu verifikasi program pada simulator atau controller yang sesuai sebelum menjalankan mesin CNC.</p>
+    <noscript><p>Aktifkan JavaScript di browser untuk membuka file dan menjalankan simulasi CNC. Informasi penggunaan di atas tetap dapat dibaca tanpa JavaScript.</p></noscript>
+  </section>
   <footer><span><i class="green-dot"></i> <span id="status" role="status">Siap menerima file</span></span><span>Pratinjau toolpath, bukan simulasi pengikisan material atau pemeriksaan tabrakan. <a href="#license">MIT License</a></span></footer>
   <details id="license" style="margin:0 24px 24px;color:var(--muted);font-size:11px">
     <summary style="cursor:pointer">MIT License · © 2026 RullLabs</summary>
